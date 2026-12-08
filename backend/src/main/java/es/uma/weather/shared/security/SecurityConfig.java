@@ -68,7 +68,8 @@ class SecurityConfig {
                                         .requestMatchers(
                                                 HttpMethod.POST,
                                                 "/api/v1/usuarios",
-                                                "/api/v1/sesiones")
+                                                "/api/v1/sesiones",
+                                                "/api/rutas")
                                         .permitAll()
                                         .anyRequest()
                                         .authenticated())

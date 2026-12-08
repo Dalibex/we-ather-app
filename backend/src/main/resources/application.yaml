@@ -72,6 +72,29 @@ weather:
     directorio-cache: ${WEATHER_TESELAS_CACHE:.cache/teselas}
     caducidad: 7d
 
+  rutas:
+    # OSRM alojado por WEather, que calcula las alternativas a pie (perfil foot). En local se
+    # cambia con la variable de entorno OSRM_URL (ver .env.example).
+    osrm:
+      url: ${OSRM_URL:http://localhost:5000}
+      # Tiempo máximo de espera a OSRM (conexión y respuesta). Menor que tiempo-maximo-respuesta,
+      # para que un OSRM colgado se conteste con un 503 antes de ese máximo.
+      timeout: 2s
+    # Peso de la distancia en el coste de la ruta equilibrada; el de la exposición es 1 - peso.
+    peso-equilibrada: 0.5
+    # Tiempo máximo de una petición de rutas (RF-10); si se supera, se avisa en el log.
+    tiempo-maximo-respuesta: 3s
+    # Longitud máxima (m) de los tramos en que se parte la geometría al estimar la exposición.
+    tramo-maximo-exposicion-m: 25
+    # Recuadro aceptado como Málaga para el origen y el destino: el mismo de la red viaria
+    # (weather.heat.overpass-bbox). Es una aproximación rectangular del área urbana, no el límite
+    # exacto del término municipal.
+    area-malaga:
+      sur: 36.65
+      oeste: -4.55
+      norte: 36.78
+      este: -4.33
+
   proveedores:
     # Peticiones máximas del servidor a cada proveedor externo por ventana de tiempo. Evitan que un
     # error dispare peticiones contra el proveedor. Los datos de Open-Meteo se guardan y se
