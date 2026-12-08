@@ -98,6 +98,31 @@ weather:
         max-peticiones: 2
         ventana: 1d
 
+  # Cálculo de rutas a pie: POST /api/rutas (es.uma.weather.rutas.RutasProperties). Los valores
+  # son los del bloque de requisitos y los parámetros de los patrones P1 y P3 de security-dsm.puml.
+  rutas:
+    osrm:
+      # OSRM alojado por WEather: el único servidor al que se envían el origen y el destino (PP-5).
+      url: ${WEATHER_OSRM_URL:http://localhost:5000}
+      # Espera máxima de cada consulta, conexión incluida; menor que tiempo-maximo-respuesta.
+      timeout: 2s
+    # Peso de la distancia en el coste de la ruta equilibrada; la exposición pesa 1 - peso.
+    peso-equilibrada: 0.5
+    # Tiempo máximo de respuesta del endpoint en local (RF-10, PR-4).
+    tiempo-maximo-respuesta: 3s
+    # LIMITE_MALAGA (P1): el origen y el destino tienen que estar dentro. Es el mismo rectángulo
+    # que el de las teselas del mapa (es.uma.weather.mapa.Tesela).
+    limite-malaga:
+      oeste: -4.65
+      este: -4.25
+      sur: 36.60
+      norte: 36.85
+    # P3: peticiones de cada cliente por ventana fija. El cliente se identifica por la dirección IP
+    # de la conexión, nunca por X-Forwarded-For, que puede falsear.
+    limite-peticiones:
+      max-peticiones: 20
+      ventana: 60s
+
 jwt:
   secret: ${JWT_SECRET}
   expiration: ${JWT_EXPIRATION:86400000}

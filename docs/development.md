@@ -33,9 +33,15 @@ cp .env.example .env   # y cambia la contraseña; .env nunca se versiona
 Al arrancar, Spring Boot levanta el contenedor de PostgreSQL definido en `docker-compose.yaml` con
 los valores de `.env` y aplica las migraciones de `src/main/resources/db/migration`. El estado del
 servidor está en <http://localhost:8080/actuator/health>. Son públicos el health check, las teselas
-del mapa (`/api/v1/teselas/{z}/{x}/{y}.png`), el registro (`POST /api/v1/usuarios`) y el inicio de
-sesión (`POST /api/v1/sesiones`, que devuelve el token); el resto de rutas pide un token JWT en la
-cabecera `Authorization: Bearer <token>`.
+del mapa (`/api/v1/teselas/{z}/{x}/{y}.png`), el registro (`POST /api/v1/usuarios`), el inicio de
+sesión (`POST /api/v1/sesiones`, que devuelve el token) y el cálculo de rutas (`POST /api/rutas`,
+que ni siquiera lee el token si se envía); el resto de rutas pide un token JWT en la cabecera
+`Authorization: Bearer <token>`.
+
+El cálculo de rutas consulta el OSRM alojado por WEather en la URL de la variable de entorno
+`WEATHER_OSRM_URL` (por defecto `http://localhost:5000`). Sus parámetros (timeout de OSRM, peso de
+la ruta equilibrada, límite de Málaga y límite de peticiones por cliente) están en `weather.rutas`
+de `application.yaml`.
 
 El servidor firma esos tokens con la clave de la variable de entorno `JWT_SECRET` y no arranca sin
 ella. Tiene que ser una cadena Base64 de al menos 32 bytes, por ejemplo la que da
