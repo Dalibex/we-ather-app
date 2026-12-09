@@ -1,0 +1,101 @@
+@startuml
+' Secure Tropos del módulo «Cálculo y muestra de las rutas» (HU-08, HU-09, HU-10).
+' Exportado de Visual Paradigm con el plugin PlantUML y completado a mano donde el plugin no exporta.
+' Notación:
+'   OBJ-Uxx, OBJ-Axx, OBJ-Exx, OBJ-Pxx: objetivos de los actores (unidos a su actor con --).
+'   OBJ-Sxx: objetivos del sistema. SG-xx: objetivos de seguridad. Patrón Px / MIT-xx: medidas de mitigación.
+'   MOBJ-xx: objetivos maliciosos de los agentes maliciosos Hacker y Spammer.
+'   Elipses sin código (fuera del sistema): dependums. Dependencia: depender --> dependum --> dependee.
+'   «include», «contributes», «threatens», «mitigates», «satisfies»: relaciones entre objetivos.
+rectangle "SUD:\nMódulo de rutas de WEather" {
+	usecase "OBJ-S03\nCalcular tres rutas alternativas\n(corta, fresca y equilibrada)" as OBJ_S03_Calcular_tres_rutas_alternativas__corta__fresca_y_equilibrada_
+	usecase "OBJ-S01\nEstimar la exposición\nal calor de cada ruta" as OBJ_S01_Estimar_la_exposici_n__al_calor_de_cada_ruta
+	usecase "OBJ-S05\nResumir cada alternativa" as OBJ_S05_Resumir_cada_alternativa
+	usecase "OBJ-S04\nDar indicaciones paso\na paso en texto" as OBJ_S04_Dar_indicaciones_paso__a_paso_en_texto
+	usecase "OBJ-S06\nUsar último mapa\nde calor válido" as OBJ_S06_Usar__ltimo_mapa__de_calor_v_lido
+	usecase "SG-02\nDisponibilidad del cálculo" as SG_02__Disponibilidad_del_c_lculo
+	usecase "SG-03\nValidez de las entradas" as SG_03__Validez_de_las_entradas
+	usecase "Patrón P2:\nMinimización y anonimato" as Patr_n_P2___Minimizaci_n_y_anonimato
+	usecase "MIT-02 - Patrón P3:\nLimitación de peticiones" as MIT_02___Patr_n_P3___Limitaci_n_de_peticiones
+	usecase "Patrón P1:\nValidación de entradas" as Patr_n_P1___Validaci_n_de_entradas
+	usecase "SG-01\nConfidencialidad de los trayectos" as SG_01__Confidencialidad_de_los_trayectos
+	usecase "SG-04\nIntegridad de la estimación" as SG_04__Integridad_de_la_estimaci_n
+}
+actor :Spammer:
+actor :Hacker:
+actor "Generador del\nmapa de calor" as Generador_del__mapa_de_calor
+actor "Motor de rutas OSRM\n(alojado por WEather)" as Motor_de_rutas_OSRM___alojado_por_WEather_
+actor :OpenStreetMap:
+actor :AEPD:
+actor :Administrador:
+actor :Usuario:
+usecase "MOBJ-04\nAportar información falsa\npara falsear la ruta fresca" as MOBJ_04_Aportar_informaci_n_falsa_para_falsear_la_ruta_fresca
+usecase "MOBJ-05\nEnviar peticiones manipuladas\npara provocar errores o\ncálculos fuera de alcance" as MOBJ_05__Enviar_peticiones_manipuladas__para_provocar_errores_o__c_lculos_fuera_de_alcance
+usecase "MOBJ-02\nSaturar el cálculo de rutas" as MOBJ_02__Saturar_el_c_lculo_de_rutas
+usecase "MOBJ-01\nObtener información sensible\n(Ruta de un usuario)" as MOBJ_01_Obtener_informaci_n_sensible___Ruta_de_un_usuario_
+usecase "Atribución © OpenStreetMap contributors" as Atribuci_n___OpenStreetMap_contributors
+usecase "Tratamiento con\nconsentimiento y minimización" as Tratamiento_con__consentimiento_y_minimizaci_n
+usecase "Registro de accesos\nsin origen ni destino" as Registro_de_accesos__sin_origen_ni_destino
+usecase "Último mapa de calor generado" as _ltimo_mapa_de_calor_generado
+usecase "Alternativas a pie con distancia, duración, geometría y maniobras" as Alternativas_a_pie_con_distancia__duraci_n__geometr_a_y_maniobras
+usecase "Origen y destino como coordenadas" as Origen_y_destino_como_coordenadas
+usecase "Tres rutas con su\nresumen e indicaciones" as Tres_rutas_con_su__resumen_e_indicaciones
+usecase "OBJ-P01\nRecibir atribución y\nrespeto de su licencia" as OBJ_P01_Recibir_atribuci_n_y__respeto_de_su_licencia
+usecase "OBJ-E01\nTratamiento de datos conforme\nal RGPD y la LOPDGDD" as OBJ_E01__Tratamiento_de_datos_conforme__al_RGPD_y_la_LOPDGDD
+usecase "OBJ-A02\nPoder auditar lo ocurrido" as OBJ_A02_Poder_auditar_lo_ocurrido
+usecase "OBJ-U08\nProteger sus datos y\nsus desplazamientos" as OBJ_U08_Proteger_sus_datos_y_sus_desplazamientos
+usecase "OBJ-U04\nElegir con información\nentre las alternativas" as OBJ_U04__Elegir_con_informaci_n__entre_las_alternativas
+usecase "OBJ-U03\nSeguir la ruta sin desorientarse" as OBJ_U03__Seguir_la_ruta_sin_desorientarse
+usecase "OBJ-U02\nLlegar recorriendo\nla menor distancia" as OBJ_U02__Llegar_recorriendo__la_menor_distancia
+usecase "OBJ-U01\nLlegar a destino con la\nmenor exposición al calor" as OBJ_U01__Llegar_a_destino_con_la__menor_exposici_n_al_calor
+note "SG-04 se satisface fuera de este módulo:\nMIT-04 (HU-19) y HeatmapReader"  as GMN89
+OBJ_U01__Llegar_a_destino_con_la__menor_exposici_n_al_calor -- Usuario
+OBJ_U02__Llegar_recorriendo__la_menor_distancia -- Usuario
+OBJ_U03__Seguir_la_ruta_sin_desorientarse -- Usuario
+OBJ_U04__Elegir_con_informaci_n__entre_las_alternativas -- Usuario
+OBJ_U08_Proteger_sus_datos_y_sus_desplazamientos -- Usuario
+OBJ_A02_Poder_auditar_lo_ocurrido -- Administrador
+OBJ_E01__Tratamiento_de_datos_conforme__al_RGPD_y_la_LOPDGDD -- AEPD
+OBJ_P01_Recibir_atribuci_n_y__respeto_de_su_licencia -- OpenStreetMap
+OBJ_S03_Calcular_tres_rutas_alternativas__corta__fresca_y_equilibrada_ ..> OBJ_S01_Estimar_la_exposici_n__al_calor_de_cada_ruta : «include»
+OBJ_S03_Calcular_tres_rutas_alternativas__corta__fresca_y_equilibrada_ ..> OBJ_S05_Resumir_cada_alternativa : «include»
+OBJ_S03_Calcular_tres_rutas_alternativas__corta__fresca_y_equilibrada_ ..> OBJ_S04_Dar_indicaciones_paso__a_paso_en_texto : «include»
+OBJ_S01_Estimar_la_exposici_n__al_calor_de_cada_ruta ..> OBJ_S06_Usar__ltimo_mapa__de_calor_v_lido : «include»
+OBJ_S05_Resumir_cada_alternativa ..> OBJ_U04__Elegir_con_informaci_n__entre_las_alternativas : «contributes»
+OBJ_S03_Calcular_tres_rutas_alternativas__corta__fresca_y_equilibrada_ ..> OBJ_U01__Llegar_a_destino_con_la__menor_exposici_n_al_calor : «contributes»
+OBJ_S03_Calcular_tres_rutas_alternativas__corta__fresca_y_equilibrada_ ..> OBJ_U02__Llegar_recorriendo__la_menor_distancia : «contributes»
+OBJ_S04_Dar_indicaciones_paso__a_paso_en_texto ..> OBJ_U03__Seguir_la_ruta_sin_desorientarse : «contributes»
+SG_01__Confidencialidad_de_los_trayectos ..> OBJ_U08_Proteger_sus_datos_y_sus_desplazamientos : «contributes»
+SG_01__Confidencialidad_de_los_trayectos ..> OBJ_E01__Tratamiento_de_datos_conforme__al_RGPD_y_la_LOPDGDD : «contributes»
+MOBJ_01_Obtener_informaci_n_sensible___Ruta_de_un_usuario_ -- Hacker
+MOBJ_02__Saturar_el_c_lculo_de_rutas -- Hacker
+MOBJ_05__Enviar_peticiones_manipuladas__para_provocar_errores_o__c_lculos_fuera_de_alcance -- Hacker
+MOBJ_04_Aportar_informaci_n_falsa_para_falsear_la_ruta_fresca -- Spammer
+MOBJ_01_Obtener_informaci_n_sensible___Ruta_de_un_usuario_ ..> OBJ_U08_Proteger_sus_datos_y_sus_desplazamientos : «threatens»
+MOBJ_02__Saturar_el_c_lculo_de_rutas ..> OBJ_S03_Calcular_tres_rutas_alternativas__corta__fresca_y_equilibrada_ : «threatens»
+MOBJ_05__Enviar_peticiones_manipuladas__para_provocar_errores_o__c_lculos_fuera_de_alcance ..> OBJ_S03_Calcular_tres_rutas_alternativas__corta__fresca_y_equilibrada_ : «threatens»
+MOBJ_04_Aportar_informaci_n_falsa_para_falsear_la_ruta_fresca ..> OBJ_S01_Estimar_la_exposici_n__al_calor_de_cada_ruta : «threatens»
+SG_01__Confidencialidad_de_los_trayectos ..> MOBJ_01_Obtener_informaci_n_sensible___Ruta_de_un_usuario_ : «mitigates»
+SG_02__Disponibilidad_del_c_lculo ..> MOBJ_02__Saturar_el_c_lculo_de_rutas : «mitigates»
+SG_03__Validez_de_las_entradas ..> MOBJ_05__Enviar_peticiones_manipuladas__para_provocar_errores_o__c_lculos_fuera_de_alcance : «mitigates»
+SG_04__Integridad_de_la_estimaci_n ..> MOBJ_04_Aportar_informaci_n_falsa_para_falsear_la_ruta_fresca : «mitigates»
+Patr_n_P2___Minimizaci_n_y_anonimato ..> SG_01__Confidencialidad_de_los_trayectos : «satisfies»
+MIT_02___Patr_n_P3___Limitaci_n_de_peticiones ..> SG_02__Disponibilidad_del_c_lculo : «satisfies»
+Patr_n_P1___Validaci_n_de_entradas ..> SG_03__Validez_de_las_entradas : «satisfies»
+GMN89 .. SG_04__Integridad_de_la_estimaci_n
+' Dependencias: depender --> dependum --> dependee
+Usuario --> Tres_rutas_con_su__resumen_e_indicaciones
+Tres_rutas_con_su__resumen_e_indicaciones --> OBJ_S03_Calcular_tres_rutas_alternativas__corta__fresca_y_equilibrada_
+OBJ_S03_Calcular_tres_rutas_alternativas__corta__fresca_y_equilibrada_ --> Origen_y_destino_como_coordenadas
+Origen_y_destino_como_coordenadas --> Usuario
+OBJ_S03_Calcular_tres_rutas_alternativas__corta__fresca_y_equilibrada_ --> Alternativas_a_pie_con_distancia__duraci_n__geometr_a_y_maniobras
+Alternativas_a_pie_con_distancia__duraci_n__geometr_a_y_maniobras --> Motor_de_rutas_OSRM___alojado_por_WEather_
+OBJ_S01_Estimar_la_exposici_n__al_calor_de_cada_ruta --> _ltimo_mapa_de_calor_generado
+_ltimo_mapa_de_calor_generado --> Generador_del__mapa_de_calor
+Administrador --> Registro_de_accesos__sin_origen_ni_destino
+Registro_de_accesos__sin_origen_ni_destino --> SG_02__Disponibilidad_del_c_lculo
+AEPD --> Tratamiento_con__consentimiento_y_minimizaci_n
+Tratamiento_con__consentimiento_y_minimizaci_n --> SG_01__Confidencialidad_de_los_trayectos
+OpenStreetMap --> Atribuci_n___OpenStreetMap_contributors
+Atribuci_n___OpenStreetMap_contributors --> OBJ_S04_Dar_indicaciones_paso__a_paso_en_texto
+@enduml
