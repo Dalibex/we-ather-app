@@ -1,0 +1,1316 @@
+22:23:54.376 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'reportCombiner' defined in file [<repo>\backend\target\classes\es\uma\weather\heatmap\service\ReportCombiner.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'weather.reportes-es.uma.weather.heatmap.config.ReportProperties': Could not bind properties to 'ReportProperties' : prefix=weather.reportes, ignoreInvalidFields=false, ignoreUnknownFields=true
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (<home>\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.15\byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+22:23:58.223 [main] INFO es.uma.weather.heatmap.scheduling.HeatmapScheduler -- Calles ausentes o desactualizadas: se cargan al arrancar
+22:23:58.237 [main] INFO es.uma.weather.heatmap.scheduling.HeatmapScheduler -- Calles ausentes o desactualizadas: se cargan al arrancar
+22:23:58.269 [main] INFO es.uma.weather.heatmap.scheduling.HeatmapScheduler -- Calles ausentes o desactualizadas: se cargan al arrancar
+22:23:58.270 [main] WARN es.uma.weather.heatmap.scheduling.HeatmapScheduler -- No se pudieron comprobar o cargar las calles al arrancar
+java.lang.IllegalStateException: overpass down
+	at es.uma.weather.ingestion.service.UrbanDataIngestionService.ingest(UrbanDataIngestionService.java:80)
+	at es.uma.weather.heatmap.scheduling.HeatmapScheduler.refreshUrbanDataIfOutdated(HeatmapScheduler.java:73)
+	at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:66)
+	at org.assertj.core.api.AssertionsForClassTypes.catchThrowable(AssertionsForClassTypes.java:908)
+	at org.assertj.core.api.Assertions.catchThrowable(Assertions.java:1476)
+	at es.uma.weather.heatmap.scheduling.HeatmapSchedulerTest$RefreshUrbanDataIfOutdated.refreshUrbanDataIfOutdated_ingestThrows_doesNotPropagate(HeatmapSchedulerTest.java:160)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+22:23:58.319 [main] WARN es.uma.weather.heatmap.scheduling.HeatmapScheduler -- No se pudieron comprobar o cargar las calles al arrancar
+org.springframework.dao.DataAccessResourceFailureException: db down
+	at es.uma.weather.ingestion.service.UrbanDataIngestionService.isOutdated(UrbanDataIngestionService.java:205)
+	at es.uma.weather.heatmap.scheduling.HeatmapScheduler.refreshUrbanDataIfOutdated(HeatmapScheduler.java:71)
+	at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:66)
+	at org.assertj.core.api.AssertionsForClassTypes.catchThrowable(AssertionsForClassTypes.java:908)
+	at org.assertj.core.api.Assertions.catchThrowable(Assertions.java:1476)
+	at es.uma.weather.heatmap.scheduling.HeatmapSchedulerTest$RefreshUrbanDataIfOutdated.refreshUrbanDataIfOutdated_isOutdatedThrows_doesNotPropagateNorIngest(HeatmapSchedulerTest.java:142)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+22:23:59.766 [main] INFO org.springframework.scheduling.config.TaskSchedulerRouter -- No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+22:24:00.980 [main] INFO es.uma.weather.ingestion.service.UrbanDataIngestionService -- Iniciando ingesta de calles de OpenStreetMap
+22:24:01.202 [main] WARN es.uma.weather.ingestion.service.UrbanDataIngestionService -- Overpass no ha devuelto ninguna vía válida: se conservan las calles anteriores
+22:24:01.230 [main] INFO es.uma.weather.ingestion.service.UrbanDataIngestionService -- Iniciando ingesta de calles de OpenStreetMap
+22:24:01.241 [main] INFO es.uma.weather.ingestion.service.UrbanDataIngestionService -- Retirados 0 tramos que ya no están en OpenStreetMap
+22:24:01.242 [main] INFO es.uma.weather.ingestion.service.UrbanDataIngestionService -- Ingesta de OpenStreetMap terminada: 1 tramos guardados
+22:24:01.249 [main] INFO es.uma.weather.ingestion.service.UrbanDataIngestionService -- Iniciando ingesta de calles de OpenStreetMap
+22:24:01.256 [main] WARN es.uma.weather.ingestion.service.UrbanDataIngestionService -- No se pudieron actualizar las calles de Overpass: se conservan las anteriores
+tools.jackson.core.exc.StreamReadException: Unexpected character ('<' (code 60)): expected a valid value (JSON String, Number, Array, Object or token 'null', 'true' or 'false')
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN]
+	at tools.jackson.core.JsonParser._constructReadException(JsonParser.java:1856)
+	at tools.jackson.core.base.ParserMinimalBase._reportUnexpectedChar(ParserMinimalBase.java:1049)
+	at tools.jackson.core.json.ReaderBasedJsonParser._handleOddValue(ReaderBasedJsonParser.java:2089)
+	at tools.jackson.core.json.ReaderBasedJsonParser.nextToken(ReaderBasedJsonParser.java:809)
+	at tools.jackson.databind.ObjectMapper._readTreeAndClose(ObjectMapper.java:2665)
+	at tools.jackson.databind.ObjectMapper.readTree(ObjectMapper.java:1154)
+	at es.uma.weather.ingestion.service.UrbanDataIngestionService.ingest(UrbanDataIngestionService.java:86)
+	at es.uma.weather.ingestion.service.UrbanDataIngestionServiceTest.devuelveCeroSinTocarLasCallesSiLaRespuestaNoEsJson(UrbanDataIngestionServiceTest.java:161)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+22:24:01.261 [main] INFO es.uma.weather.ingestion.service.UrbanDataIngestionService -- Iniciando ingesta de calles de OpenStreetMap
+22:24:01.273 [main] WARN es.uma.weather.ingestion.service.UrbanDataIngestionService -- No se pudieron actualizar las calles de Overpass: se conservan las anteriores
+org.springframework.web.client.HttpServerErrorException$InternalServerError: 500 Internal Server Error: [no body]
+	at org.springframework.web.client.HttpServerErrorException.create(HttpServerErrorException.java:103)
+	at org.springframework.web.client.StatusHandler.createException(StatusHandler.java:135)
+	at org.springframework.web.client.StatusHandler.lambda$createDefaultStatusHandler$1(StatusHandler.java:107)
+	at org.springframework.web.client.StatusHandler.handle(StatusHandler.java:75)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.applyStatusHandlers(DefaultRestClient.java:943)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.lambda$readBody$0(DefaultRestClient.java:932)
+	at org.springframework.web.client.DefaultRestClient.readWithMessageConverters(DefaultRestClient.java:224)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.readBody(DefaultRestClient.java:931)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.lambda$body$0(DefaultRestClient.java:833)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:617)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:572)
+	at org.springframework.web.client.RestClient$RequestHeadersSpec.exchange(RestClient.java:747)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.executeAndExtract(DefaultRestClient.java:924)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.body(DefaultRestClient.java:833)
+	at es.uma.weather.ingestion.service.UrbanDataIngestionService.fetchStreets(UrbanDataIngestionService.java:137)
+	at es.uma.weather.ingestion.service.UrbanDataIngestionService.ingest(UrbanDataIngestionService.java:86)
+	at es.uma.weather.ingestion.service.UrbanDataIngestionServiceTest.devuelveCeroSinTocarLasCallesSiOverpassFalla(UrbanDataIngestionServiceTest.java:147)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+22:24:01.279 [main] INFO es.uma.weather.ingestion.service.UrbanDataIngestionService -- Iniciando ingesta de calles de OpenStreetMap
+22:24:01.280 [main] WARN es.uma.weather.ingestion.service.UrbanDataIngestionService -- Overpass no ha devuelto ninguna vía válida: se conservan las calles anteriores
+22:24:01.280 [main] INFO es.uma.weather.ingestion.service.UrbanDataIngestionService -- Iniciando ingesta de calles de OpenStreetMap
+22:24:01.280 [main] WARN es.uma.weather.shared.proveedores.LimitadorPeticiones -- Petición a overpass rechazada: alcanzado su límite de 1 peticiones
+22:24:01.282 [main] WARN es.uma.weather.ingestion.service.UrbanDataIngestionService -- Límite de peticiones a Overpass alcanzado: no se actualizan las calles
+22:24:01.285 [main] INFO es.uma.weather.ingestion.service.UrbanDataIngestionService -- Iniciando ingesta de calles de OpenStreetMap
+22:24:01.286 [main] WARN es.uma.weather.ingestion.service.UrbanDataIngestionService -- Overpass no ha devuelto ninguna vía válida: se conservan las calles anteriores
+22:24:01.290 [main] INFO es.uma.weather.ingestion.service.UrbanDataIngestionService -- Iniciando ingesta de calles de OpenStreetMap
+22:24:01.292 [main] WARN es.uma.weather.ingestion.service.UrbanDataIngestionService -- Overpass ha devuelto una respuesta incompleta (runtime error: Query timed out after 61 seconds.): se conservan las calles anteriores
+22:24:01.317 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.321 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Open-Meteo no ha devuelto un valor numérico en temperature_2m
+22:24:01.322 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.327 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.329 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Open-Meteo no ha devuelto un valor numérico en relative_humidity_2m
+22:24:01.329 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.335 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.336 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Open-Meteo no ha devuelto un valor numérico en wind_speed_10m
+22:24:01.337 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.342 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.344 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Open-Meteo no ha devuelto un valor numérico en cloud_cover
+22:24:01.344 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.349 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.352 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Open-Meteo no ha devuelto un valor numérico en shortwave_radiation
+22:24:01.352 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.357 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.358 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Open-Meteo no ha devuelto un valor numérico en uv_index
+22:24:01.358 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.365 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.366 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Open-Meteo no ha devuelto un valor numérico en temperature_2m
+22:24:01.366 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.372 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.374 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Open-Meteo no ha devuelto un valor numérico en cloud_cover
+22:24:01.374 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.374 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.374 [main] WARN es.uma.weather.shared.proveedores.LimitadorPeticiones -- Petición a open-meteo rechazada: alcanzado su límite de 1 peticiones
+22:24:01.374 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Límite de peticiones a Open-Meteo alcanzado
+22:24:01.374 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.379 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.380 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Open-Meteo no ha devuelto un valor numérico en cloud_cover
+22:24:01.380 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.388 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.390 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Unexpected character (',' (code 44)): was expecting double-quote to start property name
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN]
+22:24:01.390 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.397 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.398 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Unexpected character (',' (code 44)): was expecting double-quote to start property name
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN]
+22:24:01.399 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.405 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.406 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Unexpected character (',' (code 44)): was expecting double-quote to start property name
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN]
+22:24:01.406 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.411 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.412 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Unexpected character ('}' (code 125)): was expecting double-quote to start property name
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN]
+22:24:01.412 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.418 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.419 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Unexpected character (',' (code 44)): was expecting double-quote to start property name
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN]
+22:24:01.419 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.426 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.427 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Unexpected character ('}' (code 125)): was expecting double-quote to start property name
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN]
+22:24:01.427 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.431 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.433 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Open-Meteo no ha devuelto un valor numérico en cloud_cover
+22:24:01.433 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.438 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.440 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 1/1 puntos actualizados
+22:24:01.450 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.451 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Open-Meteo no ha devuelto un valor numérico en cloud_cover
+22:24:01.451 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:01.456 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Iniciando ingesta meteorológica de 1 puntos
+22:24:01.457 [main] WARN es.uma.weather.ingestion.service.WeatherIngestionService -- No se pudo actualizar el punto Centro (36.72, -4.42): Open-Meteo no ha devuelto un valor numérico en cloud_cover
+22:24:01.457 [main] INFO es.uma.weather.ingestion.service.WeatherIngestionService -- Ingesta meteorológica terminada: 0/1 puntos actualizados
+22:24:02.091 [main] WARN es.uma.weather.mapa.ServicioTeselas -- No se pudo descargar la tesela Tesela[z=13, x=3995, y=3196]: OSM no responde
+22:24:02.142 [main] WARN es.uma.weather.mapa.ServicioTeselas -- No se pudo descargar la tesela Tesela[z=13, x=3995, y=3196]: OSM no responde
+22:24:02.768 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:24:02.768 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:24:02.774 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 6 ms
+22:24:02.960 [main] WARN es.uma.weather.mapa.ServicioTeselas -- No se pudo descargar la tesela Tesela[z=13, x=3995, y=3196]: OSM no responde
+22:24:03.006 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:24:03.007 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:24:03.007 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+22:24:03.054 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:24:03.054 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:24:03.054 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+22:24:03.071 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:24:03.071 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:24:03.072 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+22:24:08.944 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:24:08.947 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:24:08.948 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+22:24:09.406 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:24:09.406 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:24:09.406 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+22:24:09.415 [main] WARN es.uma.weather.rutas.RutasControllerAdvice -- Todavía no hay mapa de calor para estimar la exposición de las rutas
+22:24:09.629 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:24:09.629 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:24:09.630 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+22:24:09.675 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:24:09.676 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:24:09.676 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+22:24:09.700 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:24:09.700 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:24:09.701 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+22:24:09.738 [main] WARN es.uma.weather.rutas.RutasControllerAdvice -- No se pudieron calcular las rutas: OSRM respondió 500
+22:24:09.748 [main] WARN es.uma.weather.rutas.RutasControllerAdvice -- No se pudieron calcular las rutas: OSRM no responde (ResourceAccessException)
+22:24:09.765 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:24:09.765 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:24:09.765 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+22:24:11.775 [main] WARN es.uma.weather.rutas.RutasControllerAdvice -- No se pudieron calcular las rutas: OSRM no responde (ResourceAccessException)
+22:24:12.788 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:24:12.788 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:24:12.788 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+22:24:12.838 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:24:12.839 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:24:12.839 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+22:24:12.848 [main] WARN es.uma.weather.rutas.RutasControllerAdvice -- No se pudieron calcular las rutas: OSRM no responde (ResourceAccessException)
+22:24:12.871 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:24:12.871 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:24:12.871 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+22:24:12.906 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:24:12.906 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:24:12.906 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+22:24:12.941 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+22:24:12.941 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+22:24:12.941 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+22:24:13.023 [main] WARN es.uma.weather.rutas.ServicioRutas -- El cálculo de rutas tardó 0 ms, más que el máximo de 0 ms
+22:24:13.111 [main] WARN es.uma.weather.shared.proveedores.LimitadorPeticiones -- Petición a aemet rechazada: alcanzado su límite de 1 peticiones
+22:24:13.116 [main] WARN es.uma.weather.shared.proveedores.LimitadorPeticiones -- Petición a open-meteo rechazada: alcanzado su límite de 2 peticiones
+22:24:13.120 [main] WARN es.uma.weather.shared.proveedores.LimitadorPeticiones -- Petición a open-meteo rechazada: alcanzado su límite de 2 peticiones
+22:24:13.122 [main] WARN es.uma.weather.shared.proveedores.LimitadorPeticiones -- Petición a aemet rechazada: alcanzado su límite de 1 peticiones
+22:24:13.173 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [es.uma.weather.shared.security.ManualIngestionSecurityTest]: ManualIngestionSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:24:13.363 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.shared.security.ManualIngestionSecurityTest
+22:24:13.367 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [es.uma.weather.shared.security.ManualIngestionSecurityTest]: ManualIngestionSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:24:13.390 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.shared.security.ManualIngestionSecurityTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-08T22:24:14.069+01:00  INFO 13684 --- [weather] [           main] e.u.w.s.s.ManualIngestionSecurityTest    : Starting ManualIngestionSecurityTest using Java 25.0.4.1 with PID 13684 (started by <usuario> in <repo>\backend)
+2026-12-08T22:24:14.071+01:00  INFO 13684 --- [weather] [           main] e.u.w.s.s.ManualIngestionSecurityTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T22:24:15.932+01:00  INFO 13684 --- [weather] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name es.uma.weather.usuarios.UsuarioService#0
+2026-12-08T22:24:16.940+01:00  INFO 13684 --- [weather] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T22:24:16.940+01:00  INFO 13684 --- [weather] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T22:24:16.942+01:00  INFO 13684 --- [weather] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-08T22:24:17.051+01:00  INFO 13684 --- [weather] [           main] e.u.w.s.s.ManualIngestionSecurityTest    : Started ManualIngestionSecurityTest in 3.568 seconds (process running for 29.736)
+2026-12-08T22:24:18.230+01:00  INFO 13684 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.usuarios.SesionControllerTest]: SesionControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:24:18.322+01:00  INFO 13684 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.usuarios.SesionControllerTest
+2026-12-08T22:24:18.325+01:00  INFO 13684 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.usuarios.SesionControllerTest]: SesionControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:24:18.350+01:00  INFO 13684 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.usuarios.SesionControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-08T22:24:18.424+01:00  INFO 13684 --- [weather] [           main] e.u.w.usuarios.SesionControllerTest      : Starting SesionControllerTest using Java 25.0.4.1 with PID 13684 (started by <usuario> in <repo>\backend)
+2026-12-08T22:24:18.425+01:00  INFO 13684 --- [weather] [           main] e.u.w.usuarios.SesionControllerTest      : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T22:24:19.359+01:00  WARN 13684 --- [weather] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 38cb9d1c-5172-413a-834f-70bae53210a1
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-08T22:24:19.368+01:00  INFO 13684 --- [weather] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T22:24:19.368+01:00  INFO 13684 --- [weather] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T22:24:19.370+01:00  INFO 13684 --- [weather] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-08T22:24:19.394+01:00  WARN 13684 --- [weather] [           main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [inMemoryUserDetailsManager, es.uma.weather.usuarios.UsuarioService#0]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-12-08T22:24:19.489+01:00  INFO 13684 --- [weather] [           main] e.u.w.usuarios.SesionControllerTest      : Started SesionControllerTest in 1.127 seconds (process running for 32.174)
+22:24:26.095 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [es.uma.weather.DatabaseMigrationIT]: DatabaseMigrationIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:24:26.566 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.DatabaseMigrationIT
+22:24:26.941 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [es.uma.weather.DatabaseMigrationIT]: DatabaseMigrationIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:24:26.947 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.DatabaseMigrationIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-08T22:24:28.320+01:00  INFO 40836 --- [weather] [           main] es.uma.weather.DatabaseMigrationIT       : Starting DatabaseMigrationIT using Java 25.0.4.1 with PID 40836 (started by <usuario> in <repo>\backend)
+2026-12-08T22:24:28.324+01:00  INFO 40836 --- [weather] [           main] es.uma.weather.DatabaseMigrationIT       : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T22:24:30.923+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T22:24:31.140+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 195 ms. Found 1 JPA repository interface.
+2026-12-08T22:24:32.666+01:00  INFO 40836 --- [weather] [           main] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-08T22:24:32.675+01:00  INFO 40836 --- [weather] [           main] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-08T22:24:32.777+01:00  INFO 40836 --- [weather] [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
+2026-12-08T22:24:34.014+01:00  INFO 40836 --- [weather] [           main] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-08T22:24:47.063+01:00  INFO 40836 --- [weather] [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+2026-12-08T22:24:47.067+01:00  INFO 40836 --- [weather] [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-08T22:24:47.115+01:00  INFO 40836 --- [weather] [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop (containerized)
+  Total Memory: 7624 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+2026-12-08T22:24:47.537+01:00  INFO 40836 --- [weather] [           main] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
+2026-12-08T22:24:47.866+01:00  INFO 40836 --- [weather] [           main] o.t.utility.RegistryAuthLocator          : Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+2026-12-08T22:24:48.388+01:00  INFO 40836 --- [weather] [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: a9154f6f11a54c1b9b814a14eaa2df25d59ab3ca79e575d1b2c7b52c9ef1b6d2
+2026-12-08T22:24:49.431+01:00  INFO 40836 --- [weather] [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 started in PT1.8941002S
+2026-12-08T22:24:49.442+01:00  INFO 40836 --- [weather] [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-08T22:24:49.443+01:00  INFO 40836 --- [weather] [           main] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-08T22:24:49.444+01:00  INFO 40836 --- [weather] [           main] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-12-08T22:24:49.445+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Creating container for image: postgis/postgis:18-3.6
+2026-12-08T22:24:49.708+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 is starting: 4f8282639e74372725efde5793bbc09aa80507913b5aaf3b1a1677ba3c68918a
+2026-12-08T22:24:55.318+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 started in PT5.8729016S
+2026-12-08T22:24:55.320+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container is started (JDBC URL: jdbc:postgresql://localhost:53575/test?loggerLevel=OFF)
+2026-12-08T22:24:56.927+01:00  INFO 40836 --- [weather] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53575/test?loggerLevel=OFF (PostgreSQL 18.6)
+2026-12-08T22:24:57.237+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-08T22:24:57.260+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.088s)
+2026-12-08T22:24:57.318+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-08T22:24:57.428+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-08T22:24:57.446+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - database enable postgis"
+2026-12-08T22:24:57.458+01:00  WARN 40836 --- [weather] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: extension "postgis" already exists, skipping (SQL State: 42710 - Error Code: 0)
+2026-12-08T22:24:57.504+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - usuarios crear tabla"
+2026-12-08T22:24:57.602+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create heat ingestion tables"
+2026-12-08T22:24:57.677+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - ingesta anadir nubosidad"
+2026-12-08T22:24:57.707+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - create zone heat table"
+2026-12-08T22:24:57.749+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.146s)
+2026-12-08T22:24:58.217+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T22:24:58.517+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-12-08T22:25:00.765+01:00  INFO 40836 --- [weather] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T22:25:00.910+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-08T22:25:00.969+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@75cc8f05
+2026-12-08T22:25:00.977+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-08T22:25:01.232+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:53575/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.6
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08T22:25:05.283+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T22:25:05.439+01:00  INFO 40836 --- [weather] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T22:25:06.798+01:00  INFO 40836 --- [weather] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-08T22:25:07.346+01:00  INFO 40836 --- [weather] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarioService
+2026-12-08T22:25:09.236+01:00  INFO 40836 --- [weather] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-08T22:25:09.393+01:00  INFO 40836 --- [weather] [           main] es.uma.weather.DatabaseMigrationIT       : Started DatabaseMigrationIT in 42.194 seconds (process running for 46.258)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (<home>\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.15\byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-08T22:25:10.566+01:00  INFO 40836 --- [weather] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53575/test?loggerLevel=OFF (PostgreSQL 18.6)
+2026-12-08T22:25:10.698+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.heatmap.service.HeatmapGeneratorAtomicityIT]: HeatmapGeneratorAtomicityIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:25:10.791+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.heatmap.service.HeatmapGeneratorAtomicityIT
+2026-12-08T22:25:10.793+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.heatmap.service.HeatmapGeneratorAtomicityIT]: HeatmapGeneratorAtomicityIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:25:10.797+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.heatmap.service.HeatmapGeneratorAtomicityIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-08T22:25:10.876+01:00  INFO 40836 --- [weather] [           main] e.u.w.h.s.HeatmapGeneratorAtomicityIT    : Starting HeatmapGeneratorAtomicityIT using Java 25.0.4.1 with PID 40836 (started by <usuario> in <repo>\backend)
+2026-12-08T22:25:10.877+01:00  INFO 40836 --- [weather] [           main] e.u.w.h.s.HeatmapGeneratorAtomicityIT    : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T22:25:11.736+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T22:25:11.802+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 63 ms. Found 1 JPA repository interface.
+2026-12-08T22:25:12.005+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Creating container for image: postgis/postgis:18-3.6
+2026-12-08T22:25:13.151+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 is starting: 245e40fb464a4f18db95ee1539b22f00e4951986a4b2aa29d7104266b1f64f6d
+2026-12-08T22:25:18.457+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 started in PT6.4520214S
+2026-12-08T22:25:18.458+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container is started (JDBC URL: jdbc:postgresql://localhost:62054/test?loggerLevel=OFF)
+2026-12-08T22:25:18.653+01:00  INFO 40836 --- [weather] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:62054/test?loggerLevel=OFF (PostgreSQL 18.6)
+2026-12-08T22:25:18.698+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-08T22:25:18.700+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.018s)
+2026-12-08T22:25:18.743+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-08T22:25:18.788+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-08T22:25:18.797+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - database enable postgis"
+2026-12-08T22:25:18.801+01:00  WARN 40836 --- [weather] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: extension "postgis" already exists, skipping (SQL State: 42710 - Error Code: 0)
+2026-12-08T22:25:18.829+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - usuarios crear tabla"
+2026-12-08T22:25:18.868+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create heat ingestion tables"
+2026-12-08T22:25:18.926+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - ingesta anadir nubosidad"
+2026-12-08T22:25:18.953+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - create zone heat table"
+2026-12-08T22:25:18.975+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.078s)
+2026-12-08T22:25:19.031+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T22:25:19.091+01:00  INFO 40836 --- [weather] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T22:25:19.093+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-08T22:25:19.112+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@2e16f2e3
+2026-12-08T22:25:19.113+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-08T22:25:19.125+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:62054/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.6
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08T22:25:19.193+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T22:25:19.234+01:00  INFO 40836 --- [weather] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T22:25:19.485+01:00  INFO 40836 --- [weather] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarioService
+2026-12-08T22:25:19.813+01:00  INFO 40836 --- [weather] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-08T22:25:19.840+01:00  INFO 40836 --- [weather] [           main] e.u.w.h.s.HeatmapGeneratorAtomicityIT    : Started HeatmapGeneratorAtomicityIT in 9.028 seconds (process running for 56.705)
+2026-12-08T22:25:19.983+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.heatmap.service.HeatmapGeneratorIT
+2026-12-08T22:25:19.989+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.heatmap.service.HeatmapGeneratorIT
+2026-12-08T22:25:19.998+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.heatmap.service.HeatmapGeneratorIT$WithoutObservations]: WithoutObservations does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:25:20.003+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.heatmap.service.HeatmapGeneratorIT$WithoutObservations
+2026-12-08T22:25:20.005+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.heatmap.service.HeatmapGeneratorIT$WithoutObservations]: WithoutObservations does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:25:20.009+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.heatmap.service.HeatmapGeneratorIT$WithoutObservations
+2026-12-08T22:25:20.010+01:00  WARN 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : For test class [es.uma.weather.heatmap.service.HeatmapGeneratorIT$WithoutObservations], the following 'default' context configuration classes were detected but are currently ignored: es.uma.weather.heatmap.service.HeatmapGeneratorIT$FakeReportSourceConfig. In Spring Framework 7.1, these classes will no longer be ignored. Please update your test configuration accordingly. For details, see: https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/ctx-management/default-config.html
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-08T22:25:20.089+01:00  INFO 40836 --- [weather] [           main] s.HeatmapGeneratorIT$WithoutObservations : Starting HeatmapGeneratorIT.WithoutObservations using Java 25.0.4.1 with PID 40836 (started by <usuario> in <repo>\backend)
+2026-12-08T22:25:20.089+01:00  INFO 40836 --- [weather] [           main] s.HeatmapGeneratorIT$WithoutObservations : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T22:25:20.883+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T22:25:20.944+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 57 ms. Found 1 JPA repository interface.
+2026-12-08T22:25:21.150+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Creating container for image: postgis/postgis:18-3.6
+2026-12-08T22:25:23.804+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 is starting: 2f3101b13bed72e6f84bc69630b737491110bd9c5698af44ed087c778dec596d
+2026-12-08T22:25:28.998+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 started in PT7.8485205S
+2026-12-08T22:25:28.999+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container is started (JDBC URL: jdbc:postgresql://localhost:62068/test?loggerLevel=OFF)
+2026-12-08T22:25:29.173+01:00  INFO 40836 --- [weather] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:62068/test?loggerLevel=OFF (PostgreSQL 18.6)
+2026-12-08T22:25:29.214+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-08T22:25:29.216+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.015s)
+2026-12-08T22:25:29.257+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-08T22:25:29.300+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-08T22:25:29.308+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - database enable postgis"
+2026-12-08T22:25:29.311+01:00  WARN 40836 --- [weather] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: extension "postgis" already exists, skipping (SQL State: 42710 - Error Code: 0)
+2026-12-08T22:25:29.334+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - usuarios crear tabla"
+2026-12-08T22:25:29.370+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create heat ingestion tables"
+2026-12-08T22:25:29.426+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - ingesta anadir nubosidad"
+2026-12-08T22:25:29.449+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - create zone heat table"
+2026-12-08T22:25:29.469+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.073s)
+2026-12-08T22:25:29.512+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T22:25:29.558+01:00  INFO 40836 --- [weather] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T22:25:29.559+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-08T22:25:29.578+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@67f6d675
+2026-12-08T22:25:29.578+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-08T22:25:29.590+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:62068/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.6
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08T22:25:29.642+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T22:25:29.671+01:00  INFO 40836 --- [weather] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T22:25:29.846+01:00  INFO 40836 --- [weather] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarioService
+2026-12-08T22:25:30.040+01:00  INFO 40836 --- [weather] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-08T22:25:30.061+01:00  INFO 40836 --- [weather] [           main] s.HeatmapGeneratorIT$WithoutObservations : Started HeatmapGeneratorIT.WithoutObservations in 10.042 seconds (process running for 66.925)
+2026-12-08T22:25:30.092+01:00  WARN 40836 --- [weather] [           main] e.u.w.heatmap.service.HeatmapGenerator   : Ninguna zona tiene observación de Open-Meteo: se conserva el mapa anterior
+2026-12-08T22:25:30.108+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.heatmap.service.HeatmapGeneratorIT$WithObservations]: WithObservations does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:25:30.112+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.heatmap.service.HeatmapGeneratorIT$WithObservations
+2026-12-08T22:25:30.114+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.heatmap.service.HeatmapGeneratorIT$WithObservations]: WithObservations does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:25:30.118+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.heatmap.service.HeatmapGeneratorIT$WithObservations
+2026-12-08T22:25:30.119+01:00  WARN 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : For test class [es.uma.weather.heatmap.service.HeatmapGeneratorIT$WithObservations], the following 'default' context configuration classes were detected but are currently ignored: es.uma.weather.heatmap.service.HeatmapGeneratorIT$FakeReportSourceConfig. In Spring Framework 7.1, these classes will no longer be ignored. Please update your test configuration accordingly. For details, see: https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/ctx-management/default-config.html
+2026-12-08T22:25:30.159+01:00  INFO 40836 --- [weather] [           main] e.u.w.heatmap.service.HeatmapGenerator   : Mapa de calor generado: 1 zonas guardadas
+2026-12-08T22:25:30.186+01:00  INFO 40836 --- [weather] [           main] e.u.w.heatmap.service.HeatmapGenerator   : Mapa de calor generado: 2 zonas guardadas
+2026-12-08T22:25:30.219+01:00  INFO 40836 --- [weather] [           main] e.u.w.heatmap.service.HeatmapGenerator   : Mapa de calor generado: 2 zonas guardadas
+2026-12-08T22:25:30.248+01:00  INFO 40836 --- [weather] [           main] e.u.w.heatmap.service.HeatmapGenerator   : Mapa de calor generado: 1 zonas guardadas
+2026-12-08T22:25:30.280+01:00  INFO 40836 --- [weather] [           main] e.u.w.heatmap.service.HeatmapGenerator   : Mapa de calor generado: 2 zonas guardadas
+2026-12-08T22:25:30.308+01:00  INFO 40836 --- [weather] [           main] e.u.w.heatmap.service.HeatmapGenerator   : Mapa de calor generado: 1 zonas guardadas
+2026-12-08T22:25:30.322+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.heatmap.service.HeatmapReaderIT]: HeatmapReaderIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:25:30.326+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.heatmap.service.HeatmapReaderIT
+2026-12-08T22:25:30.328+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.heatmap.service.HeatmapReaderIT]: HeatmapReaderIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:25:30.331+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.heatmap.service.HeatmapReaderIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-08T22:25:30.389+01:00  INFO 40836 --- [weather] [           main] e.u.w.heatmap.service.HeatmapReaderIT    : Starting HeatmapReaderIT using Java 25.0.4.1 with PID 40836 (started by <usuario> in <repo>\backend)
+2026-12-08T22:25:30.389+01:00  INFO 40836 --- [weather] [           main] e.u.w.heatmap.service.HeatmapReaderIT    : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T22:25:30.995+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T22:25:31.051+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 53 ms. Found 1 JPA repository interface.
+2026-12-08T22:25:31.210+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Creating container for image: postgis/postgis:18-3.6
+2026-12-08T22:25:34.467+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 is starting: 1a3e5dbf82c8c5daf41bf7db36715bfc0db65976bf3286a99a5be40c2e78ba47
+2026-12-08T22:25:40.097+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 started in PT8.8868676S
+2026-12-08T22:25:40.098+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container is started (JDBC URL: jdbc:postgresql://localhost:62083/test?loggerLevel=OFF)
+2026-12-08T22:25:40.299+01:00  INFO 40836 --- [weather] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:62083/test?loggerLevel=OFF (PostgreSQL 18.6)
+2026-12-08T22:25:40.341+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-08T22:25:40.342+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.015s)
+2026-12-08T22:25:40.385+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-08T22:25:40.428+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-08T22:25:40.436+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - database enable postgis"
+2026-12-08T22:25:40.440+01:00  WARN 40836 --- [weather] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: extension "postgis" already exists, skipping (SQL State: 42710 - Error Code: 0)
+2026-12-08T22:25:40.468+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - usuarios crear tabla"
+2026-12-08T22:25:40.503+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create heat ingestion tables"
+2026-12-08T22:25:40.570+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - ingesta anadir nubosidad"
+2026-12-08T22:25:40.598+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - create zone heat table"
+2026-12-08T22:25:40.619+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.084s)
+2026-12-08T22:25:40.675+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T22:25:40.728+01:00  INFO 40836 --- [weather] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T22:25:40.730+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-12-08T22:25:40.748+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection org.postgresql.jdbc.PgConnection@3804acb3
+2026-12-08T22:25:40.748+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-12-08T22:25:40.761+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:62083/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.6
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08T22:25:40.824+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T22:25:40.858+01:00  INFO 40836 --- [weather] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T22:25:41.044+01:00  INFO 40836 --- [weather] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarioService
+2026-12-08T22:25:41.524+01:00  INFO 40836 --- [weather] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-08T22:25:41.542+01:00  INFO 40836 --- [weather] [           main] e.u.w.heatmap.service.HeatmapReaderIT    : Started HeatmapReaderIT in 11.203 seconds (process running for 78.407)
+2026-12-08T22:25:41.583+01:00  INFO 40836 --- [weather] [           main] e.u.w.heatmap.service.HeatmapGenerator   : Mapa de calor generado: 1 zonas guardadas
+2026-12-08T22:25:41.640+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.ingestion.service.IngestionPersistenceIT]: IngestionPersistenceIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:25:41.700+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.ingestion.service.IngestionPersistenceIT
+2026-12-08T22:25:41.702+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.ingestion.service.IngestionPersistenceIT]: IngestionPersistenceIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:25:41.705+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.ingestion.service.IngestionPersistenceIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-08T22:25:42.100+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.service.IngestionPersistenceIT   : Starting IngestionPersistenceIT using Java 25.0.4.1 with PID 40836 (started by <usuario> in <repo>\backend)
+2026-12-08T22:25:42.101+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.service.IngestionPersistenceIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T22:25:43.169+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T22:25:43.222+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 50 ms. Found 1 JPA repository interface.
+2026-12-08T22:25:43.391+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Creating container for image: postgis/postgis:18-3.6
+2026-12-08T22:25:48.024+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 is starting: d2c106bfcd7b0ee550d46e4554f72c6d0908ca26847f6ad8d3c75c4e5a5456cf
+2026-12-08T22:25:54.165+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 started in PT10.7743969S
+2026-12-08T22:25:54.167+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container is started (JDBC URL: jdbc:postgresql://localhost:62099/test?loggerLevel=OFF)
+2026-12-08T22:25:54.337+01:00  INFO 40836 --- [weather] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:62099/test?loggerLevel=OFF (PostgreSQL 18.6)
+2026-12-08T22:25:54.373+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-08T22:25:54.374+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.013s)
+2026-12-08T22:25:54.415+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-08T22:25:54.459+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-08T22:25:54.466+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - database enable postgis"
+2026-12-08T22:25:54.470+01:00  WARN 40836 --- [weather] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: extension "postgis" already exists, skipping (SQL State: 42710 - Error Code: 0)
+2026-12-08T22:25:54.494+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - usuarios crear tabla"
+2026-12-08T22:25:54.524+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create heat ingestion tables"
+2026-12-08T22:25:54.580+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - ingesta anadir nubosidad"
+2026-12-08T22:25:54.603+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - create zone heat table"
+2026-12-08T22:25:54.622+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.073s)
+2026-12-08T22:25:54.659+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T22:25:54.704+01:00  INFO 40836 --- [weather] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T22:25:54.707+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-12-08T22:25:54.725+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection org.postgresql.jdbc.PgConnection@91a770
+2026-12-08T22:25:54.725+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2026-12-08T22:25:54.735+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:62099/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.6
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08T22:25:54.790+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T22:25:54.821+01:00  INFO 40836 --- [weather] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T22:25:55.012+01:00  INFO 40836 --- [weather] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarioService
+2026-12-08T22:25:55.252+01:00  INFO 40836 --- [weather] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-08T22:25:55.274+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.service.IngestionPersistenceIT   : Started IngestionPersistenceIT in 13.235 seconds (process running for 92.14)
+2026-12-08T22:25:55.285+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.service.WeatherIngestionService  : Iniciando ingesta meteorológica de 1 puntos
+2026-12-08T22:25:56.428+01:00  WARN 40836 --- [weather] [           main] e.u.w.i.service.WeatherIngestionService  : No se pudo actualizar el punto Integration point (36.72, -4.42): I/O error on GET request for "http://es.pornhub.com:62097/v1/forecast": Request cancelled
+2026-12-08T22:25:56.429+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.service.WeatherIngestionService  : Ingesta meteorológica terminada: 0/1 puntos actualizados
+2026-12-08T22:25:56.448+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.service.WeatherIngestionService  : Iniciando ingesta meteorológica de 1 puntos
+2026-12-08T22:25:56.527+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.service.WeatherIngestionService  : Ingesta meteorológica terminada: 1/1 puntos actualizados
+2026-12-08T22:25:56.527+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.service.WeatherIngestionService  : Iniciando ingesta meteorológica de 1 puntos
+2026-12-08T22:25:56.541+01:00  WARN 40836 --- [weather] [           main] e.u.w.i.service.WeatherIngestionService  : No se pudo actualizar el punto Integration point (36.72, -4.42): 500 Internal Server Error: [no body]
+2026-12-08T22:25:56.541+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.service.WeatherIngestionService  : Ingesta meteorológica terminada: 0/1 puntos actualizados
+2026-12-08T22:25:56.556+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Iniciando ingesta de calles de OpenStreetMap
+2026-12-08T22:25:56.608+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Retirados 0 tramos que ya no están en OpenStreetMap
+2026-12-08T22:25:56.610+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Ingesta de OpenStreetMap terminada: 1 tramos guardados
+2026-12-08T22:25:56.610+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Iniciando ingesta de calles de OpenStreetMap
+2026-12-08T22:25:56.620+01:00  WARN 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : No se pudieron actualizar las calles de Overpass: se conservan las anteriores
+
+org.springframework.dao.DataIntegrityViolationException: PreparedStatementCallback; SQL [INSERT INTO street_segments (osm_way_id, highway, name, geom, updated_at)
+VALUES (?, ?, ?, ST_GeomFromText(?, 4326), NOW())
+ON CONFLICT (osm_way_id) DO UPDATE SET
+    highway = EXCLUDED.highway,
+    name = EXCLUDED.name,
+    geom = EXCLUDED.geom,
+    updated_at = NOW()
+]; ERROR: value too long for type character varying(50)
+	at org.springframework.jdbc.support.SQLStateSQLExceptionTranslator.doTranslate(SQLStateSQLExceptionTranslator.java:140) ~[spring-jdbc-7.0.10.jar:7.0.10]
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:102) ~[spring-jdbc-7.0.10.jar:7.0.10]
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:111) ~[spring-jdbc-7.0.10.jar:7.0.10]
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1549) ~[spring-jdbc-7.0.10.jar:7.0.10]
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:689) ~[spring-jdbc-7.0.10.jar:7.0.10]
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:966) ~[spring-jdbc-7.0.10.jar:7.0.10]
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1010) ~[spring-jdbc-7.0.10.jar:7.0.10]
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1020) ~[spring-jdbc-7.0.10.jar:7.0.10]
+	at es.uma.weather.ingestion.service.UrbanDataIngestionService.replaceSegments(UrbanDataIngestionService.java:160) ~[classes/:na]
+	at es.uma.weather.ingestion.service.UrbanDataIngestionService.lambda$replaceWith$0(UrbanDataIngestionService.java:120) ~[classes/:na]
+	at org.springframework.transaction.support.TransactionOperations.lambda$executeWithoutResult$0(TransactionOperations.java:68) ~[spring-tx-7.0.10.jar:7.0.10]
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:137) ~[spring-tx-7.0.10.jar:7.0.10]
+	at org.springframework.transaction.support.TransactionOperations.executeWithoutResult(TransactionOperations.java:67) ~[spring-tx-7.0.10.jar:7.0.10]
+	at es.uma.weather.ingestion.service.UrbanDataIngestionService.replaceWith(UrbanDataIngestionService.java:120) ~[classes/:na]
+	at es.uma.weather.ingestion.service.UrbanDataIngestionService.ingest(UrbanDataIngestionService.java:86) ~[classes/:na]
+	at es.uma.weather.ingestion.service.IngestionPersistenceIT.ingestaUrbanaQueFallaAMitadConservaLasCallesAnteriores(IngestionPersistenceIT.java:269) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701) ~[junit-platform-commons-6.0.3.jar:6.0.3]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502) ~[junit-platform-commons-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125) ~[surefire-api-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.5.6.jar:3.5.6]
+Caused by: org.postgresql.util.PSQLException: ERROR: value too long for type character varying(50)
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993) ~[postgresql-42.7.14.jar:42.7.14]
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656) ~[postgresql-42.7.14.jar:42.7.14]
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446) ~[postgresql-42.7.14.jar:42.7.14]
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533) ~[postgresql-42.7.14.jar:42.7.14]
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449) ~[postgresql-42.7.14.jar:42.7.14]
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197) ~[postgresql-42.7.14.jar:42.7.14]
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:158) ~[postgresql-42.7.14.jar:42.7.14]
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61) ~[HikariCP-7.0.2.jar:na]
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java) ~[HikariCP-7.0.2.jar:na]
+	at org.springframework.jdbc.core.JdbcTemplate.lambda$update$0(JdbcTemplate.java:971) ~[spring-jdbc-7.0.10.jar:7.0.10]
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:670) ~[spring-jdbc-7.0.10.jar:7.0.10]
+	... 92 common frames omitted
+
+2026-12-08T22:25:56.639+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Iniciando ingesta de calles de OpenStreetMap
+2026-12-08T22:25:56.648+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Retirados 0 tramos que ya no están en OpenStreetMap
+2026-12-08T22:25:56.650+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Ingesta de OpenStreetMap terminada: 2 tramos guardados
+2026-12-08T22:25:56.650+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Iniciando ingesta de calles de OpenStreetMap
+2026-12-08T22:25:56.659+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Retirados 1 tramos que ya no están en OpenStreetMap
+2026-12-08T22:25:56.661+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Ingesta de OpenStreetMap terminada: 1 tramos guardados
+2026-12-08T22:25:56.670+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Iniciando ingesta de calles de OpenStreetMap
+2026-12-08T22:25:56.677+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Retirados 0 tramos que ya no están en OpenStreetMap
+2026-12-08T22:25:56.679+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Ingesta de OpenStreetMap terminada: 1 tramos guardados
+2026-12-08T22:25:56.706+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.service.WeatherIngestionService  : Iniciando ingesta meteorológica de 1 puntos
+2026-12-08T22:25:56.712+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.service.WeatherIngestionService  : Ingesta meteorológica terminada: 1/1 puntos actualizados
+2026-12-08T22:25:56.724+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Iniciando ingesta de calles de OpenStreetMap
+2026-12-08T22:25:56.731+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Retirados 0 tramos que ya no están en OpenStreetMap
+2026-12-08T22:25:56.733+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Ingesta de OpenStreetMap terminada: 1 tramos guardados
+2026-12-08T22:25:56.733+01:00  INFO 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Iniciando ingesta de calles de OpenStreetMap
+2026-12-08T22:25:56.738+01:00  WARN 40836 --- [weather] [           main] e.u.w.i.s.UrbanDataIngestionService      : Overpass ha devuelto una respuesta incompleta (runtime error: Query timed out after 61 seconds.): se conservan las calles anteriores
+2026-12-08T22:26:00.541+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.ingestion.service.UrbanDataFreshnessIT]: UrbanDataFreshnessIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:26:00.544+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.ingestion.service.UrbanDataFreshnessIT
+2026-12-08T22:26:00.546+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.ingestion.service.UrbanDataFreshnessIT]: UrbanDataFreshnessIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:26:00.548+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.ingestion.service.UrbanDataFreshnessIT
+2026-12-08T22:26:00.624+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.rutas.RutasIT]: RutasIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:26:00.718+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.rutas.RutasIT
+2026-12-08T22:26:00.721+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.rutas.RutasIT]: RutasIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:26:00.727+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.rutas.RutasIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-08T22:26:00.789+01:00  INFO 40836 --- [weather] [           main] es.uma.weather.rutas.RutasIT             : Starting RutasIT using Java 25.0.4.1 with PID 40836 (started by <usuario> in <repo>\backend)
+2026-12-08T22:26:00.790+01:00  INFO 40836 --- [weather] [           main] es.uma.weather.rutas.RutasIT             : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T22:26:01.557+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T22:26:01.610+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 51 ms. Found 1 JPA repository interface.
+2026-12-08T22:26:01.761+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Creating container for image: postgis/postgis:18-3.6
+2026-12-08T22:26:05.364+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 is starting: 5fd89f9304481f0659894ea00b195b0053262f76ff4e41f60711295f64d478a8
+2026-12-08T22:26:11.041+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 started in PT9.2798114S
+2026-12-08T22:26:11.041+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container is started (JDBC URL: jdbc:postgresql://localhost:62121/test?loggerLevel=OFF)
+2026-12-08T22:26:11.219+01:00  INFO 40836 --- [weather] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:62121/test?loggerLevel=OFF (PostgreSQL 18.6)
+2026-12-08T22:26:11.259+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-08T22:26:11.261+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.014s)
+2026-12-08T22:26:11.305+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-08T22:26:11.348+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-08T22:26:11.354+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - database enable postgis"
+2026-12-08T22:26:11.359+01:00  WARN 40836 --- [weather] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: extension "postgis" already exists, skipping (SQL State: 42710 - Error Code: 0)
+2026-12-08T22:26:11.381+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - usuarios crear tabla"
+2026-12-08T22:26:11.410+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create heat ingestion tables"
+2026-12-08T22:26:11.466+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - ingesta anadir nubosidad"
+2026-12-08T22:26:11.488+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - create zone heat table"
+2026-12-08T22:26:11.506+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.074s)
+2026-12-08T22:26:11.542+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T22:26:11.581+01:00  INFO 40836 --- [weather] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T22:26:11.583+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Starting...
+2026-12-08T22:26:11.600+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-6 - Added connection org.postgresql.jdbc.PgConnection@77039345
+2026-12-08T22:26:11.600+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Start completed.
+2026-12-08T22:26:11.612+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:62121/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.6
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08T22:26:11.652+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T22:26:11.681+01:00  INFO 40836 --- [weather] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T22:26:11.813+01:00  INFO 40836 --- [weather] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarioService
+2026-12-08T22:26:12.043+01:00  INFO 40836 --- [weather] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T22:26:12.043+01:00  INFO 40836 --- [weather] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T22:26:12.050+01:00  INFO 40836 --- [weather] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-08T22:26:12.055+01:00  INFO 40836 --- [weather] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 12 ms
+2026-12-08T22:26:12.113+01:00  INFO 40836 --- [weather] [           main] es.uma.weather.rutas.RutasIT             : Started RutasIT in 11.377 seconds (process running for 108.979)
+2026-12-08T22:26:12.673+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.shared.proveedores.LimitesProveedoresIT]: LimitesProveedoresIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:26:12.715+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.shared.proveedores.LimitesProveedoresIT
+2026-12-08T22:26:12.716+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.shared.proveedores.LimitesProveedoresIT]: LimitesProveedoresIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:26:12.718+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.shared.proveedores.LimitesProveedoresIT
+2026-12-08T22:26:12.731+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.shared.security.SecurityConfigIT]: SecurityConfigIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:26:12.764+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.shared.security.SecurityConfigIT
+2026-12-08T22:26:12.765+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.shared.security.SecurityConfigIT]: SecurityConfigIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:26:12.768+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.shared.security.SecurityConfigIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-08T22:26:12.804+01:00  INFO 40836 --- [weather] [           main] e.u.w.shared.security.SecurityConfigIT   : Starting SecurityConfigIT using Java 25.0.4.1 with PID 40836 (started by <usuario> in <repo>\backend)
+2026-12-08T22:26:12.804+01:00  INFO 40836 --- [weather] [           main] e.u.w.shared.security.SecurityConfigIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T22:26:13.363+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T22:26:13.409+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 43 ms. Found 1 JPA repository interface.
+2026-12-08T22:26:13.508+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Creating container for image: postgis/postgis:18-3.6
+2026-12-08T22:26:16.948+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 is starting: c49ce3680e6654cdb56fbb9fc3919247b49988f455f828feb077d87decf42ad8
+2026-12-08T22:26:22.364+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 started in PT8.8560778S
+2026-12-08T22:26:22.364+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container is started (JDBC URL: jdbc:postgresql://localhost:62136/test?loggerLevel=OFF)
+2026-12-08T22:26:22.545+01:00  INFO 40836 --- [weather] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:62136/test?loggerLevel=OFF (PostgreSQL 18.6)
+2026-12-08T22:26:22.580+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-08T22:26:22.581+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.012s)
+2026-12-08T22:26:22.619+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-08T22:26:22.659+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-08T22:26:22.665+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - database enable postgis"
+2026-12-08T22:26:22.668+01:00  WARN 40836 --- [weather] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: extension "postgis" already exists, skipping (SQL State: 42710 - Error Code: 0)
+2026-12-08T22:26:22.688+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - usuarios crear tabla"
+2026-12-08T22:26:22.715+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create heat ingestion tables"
+2026-12-08T22:26:22.767+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - ingesta anadir nubosidad"
+2026-12-08T22:26:22.785+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - create zone heat table"
+2026-12-08T22:26:22.801+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.069s)
+2026-12-08T22:26:22.832+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T22:26:22.871+01:00  INFO 40836 --- [weather] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T22:26:22.872+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Starting...
+2026-12-08T22:26:22.889+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-7 - Added connection org.postgresql.jdbc.PgConnection@7411ce04
+2026-12-08T22:26:22.889+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Start completed.
+2026-12-08T22:26:22.900+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:62136/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.6
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08T22:26:22.943+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T22:26:22.972+01:00  INFO 40836 --- [weather] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T22:26:23.105+01:00  INFO 40836 --- [weather] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarioService
+2026-12-08T22:26:23.273+01:00  INFO 40836 --- [weather] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T22:26:23.274+01:00  INFO 40836 --- [weather] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T22:26:23.281+01:00  INFO 40836 --- [weather] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-08T22:26:23.295+01:00  INFO 40836 --- [weather] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 21 ms
+2026-12-08T22:26:23.323+01:00  INFO 40836 --- [weather] [           main] e.u.w.shared.security.SecurityConfigIT   : Started SecurityConfigIT in 10.551 seconds (process running for 120.189)
+2026-12-08T22:26:23.458+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.usuarios.InicioSesionIT]: InicioSesionIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:26:23.518+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.usuarios.InicioSesionIT
+2026-12-08T22:26:23.520+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.usuarios.InicioSesionIT]: InicioSesionIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:26:23.525+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.usuarios.InicioSesionIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-08T22:26:23.575+01:00  INFO 40836 --- [weather] [           main] es.uma.weather.usuarios.InicioSesionIT   : Starting InicioSesionIT using Java 25.0.4.1 with PID 40836 (started by <usuario> in <repo>\backend)
+2026-12-08T22:26:23.575+01:00  INFO 40836 --- [weather] [           main] es.uma.weather.usuarios.InicioSesionIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T22:26:24.198+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T22:26:24.232+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 32 ms. Found 1 JPA repository interface.
+2026-12-08T22:26:24.320+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Creating container for image: postgis/postgis:18-3.6
+2026-12-08T22:26:28.059+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 is starting: a0f296ca12a420facd10bc9e0b642c715854617732fa24ed57d19c3df1cf932f
+2026-12-08T22:26:33.545+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 started in PT9.2245821S
+2026-12-08T22:26:33.546+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container is started (JDBC URL: jdbc:postgresql://localhost:62351/test?loggerLevel=OFF)
+2026-12-08T22:26:33.710+01:00  INFO 40836 --- [weather] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:62351/test?loggerLevel=OFF (PostgreSQL 18.6)
+2026-12-08T22:26:33.745+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-08T22:26:33.748+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.014s)
+2026-12-08T22:26:33.788+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-08T22:26:33.828+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-08T22:26:33.834+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - database enable postgis"
+2026-12-08T22:26:33.838+01:00  WARN 40836 --- [weather] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: extension "postgis" already exists, skipping (SQL State: 42710 - Error Code: 0)
+2026-12-08T22:26:33.859+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - usuarios crear tabla"
+2026-12-08T22:26:33.890+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create heat ingestion tables"
+2026-12-08T22:26:33.942+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - ingesta anadir nubosidad"
+2026-12-08T22:26:33.963+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - create zone heat table"
+2026-12-08T22:26:33.980+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.071s)
+2026-12-08T22:26:34.018+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T22:26:34.055+01:00  INFO 40836 --- [weather] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T22:26:34.057+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Starting...
+2026-12-08T22:26:34.073+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-8 - Added connection org.postgresql.jdbc.PgConnection@298e5201
+2026-12-08T22:26:34.074+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Start completed.
+2026-12-08T22:26:34.085+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:62351/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.6
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08T22:26:34.126+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T22:26:34.155+01:00  INFO 40836 --- [weather] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T22:26:34.294+01:00  INFO 40836 --- [weather] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarioService
+2026-12-08T22:26:34.462+01:00  INFO 40836 --- [weather] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T22:26:34.462+01:00  INFO 40836 --- [weather] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T22:26:34.466+01:00  INFO 40836 --- [weather] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-08T22:26:34.472+01:00  INFO 40836 --- [weather] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 10 ms
+2026-12-08T22:26:34.505+01:00  INFO 40836 --- [weather] [           main] es.uma.weather.usuarios.InicioSesionIT   : Started InicioSesionIT in 10.972 seconds (process running for 131.371)
+2026-12-08T22:26:37.595+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.usuarios.RegistroJwtIT
+2026-12-08T22:26:37.600+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.usuarios.RegistroJwtIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-08T22:26:37.637+01:00  INFO 40836 --- [weather] [           main] es.uma.weather.usuarios.RegistroJwtIT    : Starting RegistroJwtIT using Java 25.0.4.1 with PID 40836 (started by <usuario> in <repo>\backend)
+2026-12-08T22:26:37.637+01:00  INFO 40836 --- [weather] [           main] es.uma.weather.usuarios.RegistroJwtIT    : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T22:26:38.155+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T22:26:38.193+01:00  INFO 40836 --- [weather] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 35 ms. Found 1 JPA repository interface.
+2026-12-08T22:26:38.278+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Creating container for image: postgis/postgis:18-3.6
+2026-12-08T22:26:41.990+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 is starting: e92dfab62ab5649da20041dca298bb84510b42108bd0bb5f8b6c96af09ff334c
+2026-12-08T22:26:47.262+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container postgis/postgis:18-3.6 started in PT8.9836042S
+2026-12-08T22:26:47.262+01:00  INFO 40836 --- [weather] [           main] tc.postgis/postgis:18-3.6                : Container is started (JDBC URL: jdbc:postgresql://localhost:62365/test?loggerLevel=OFF)
+2026-12-08T22:26:47.437+01:00  INFO 40836 --- [weather] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:62365/test?loggerLevel=OFF (PostgreSQL 18.6)
+2026-12-08T22:26:47.468+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-08T22:26:47.470+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.012s)
+2026-12-08T22:26:47.511+01:00  INFO 40836 --- [weather] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-08T22:26:47.571+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-08T22:26:47.577+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - database enable postgis"
+2026-12-08T22:26:47.581+01:00  WARN 40836 --- [weather] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: extension "postgis" already exists, skipping (SQL State: 42710 - Error Code: 0)
+2026-12-08T22:26:47.602+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - usuarios crear tabla"
+2026-12-08T22:26:47.634+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create heat ingestion tables"
+2026-12-08T22:26:47.687+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - ingesta anadir nubosidad"
+2026-12-08T22:26:47.710+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - create zone heat table"
+2026-12-08T22:26:47.728+01:00  INFO 40836 --- [weather] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.071s)
+2026-12-08T22:26:47.765+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T22:26:47.805+01:00  INFO 40836 --- [weather] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T22:26:47.807+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-9 - Starting...
+2026-12-08T22:26:47.835+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-9 - Added connection org.postgresql.jdbc.PgConnection@23ac79c5
+2026-12-08T22:26:47.835+01:00  INFO 40836 --- [weather] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-9 - Start completed.
+2026-12-08T22:26:47.846+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:62365/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.6
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08T22:26:47.888+01:00  INFO 40836 --- [weather] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T22:26:47.917+01:00  INFO 40836 --- [weather] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T22:26:48.053+01:00  INFO 40836 --- [weather] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarioService
+2026-12-08T22:26:48.210+01:00  INFO 40836 --- [weather] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T22:26:48.210+01:00  INFO 40836 --- [weather] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T22:26:48.215+01:00  INFO 40836 --- [weather] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-08T22:26:48.220+01:00  INFO 40836 --- [weather] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 10 ms
+2026-12-08T22:26:48.248+01:00  INFO 40836 --- [weather] [           main] es.uma.weather.usuarios.RegistroJwtIT    : Started RegistroJwtIT in 10.643 seconds (process running for 145.113)
+2026-12-08T22:26:48.996+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.usuarios.UsuarioRepositoryIT]: UsuarioRepositoryIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:26:49.000+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.usuarios.UsuarioRepositoryIT
+2026-12-08T22:26:49.001+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.usuarios.UsuarioRepositoryIT]: UsuarioRepositoryIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:26:49.004+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.usuarios.UsuarioRepositoryIT
+2026-12-08T22:26:49.055+01:00  WARN 40836 --- [weather] [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 23505
+2026-12-08T22:26:49.055+01:00  WARN 40836 --- [weather] [           main] org.hibernate.orm.jdbc.error             : ERROR: duplicate key value violates unique constraint "usuarios_correo_unico"
+  Detail: Key (correo)=(usuario@example.com) already exists.
+2026-12-08T22:26:49.104+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.WeatherApplicationIT]: WeatherApplicationIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:26:49.107+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.WeatherApplicationIT
+2026-12-08T22:26:49.108+01:00  INFO 40836 --- [weather] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [es.uma.weather.WeatherApplicationIT]: WeatherApplicationIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T22:26:49.109+01:00  INFO 40836 --- [weather] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration es.uma.weather.WeatherApplication for test class es.uma.weather.WeatherApplicationIT

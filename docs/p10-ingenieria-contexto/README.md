@@ -176,8 +176,8 @@ recibió la IA en el experimento B: los de la carpeta `modelos/` son copia de lo
 
 Con Docker en marcha, `./mvnw verify` se ejecutó de nuevo fuera de las sesiones de la IA, en la
 carpeta `backend` de cada rama. Las salidas completas están en
-[`evidencias/verify-experimento-A.log`](evidencias/verify-experimento-A.log) y
-[`evidencias/verify-experimento-B.log`](evidencias/verify-experimento-B.log). En ellas, las rutas
+[`evidencias/verify-experimento-A.txt`](evidencias/verify-experimento-A.txt) y
+[`evidencias/verify-experimento-B.txt`](evidencias/verify-experimento-B.txt). En ellas, las rutas
 locales se han sustituido por `<repo>` y `<home>`.
 
 | | A | B |
