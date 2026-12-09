@@ -1,0 +1,12 @@
+maven_exit=0
+total=75 fallan=10
+  RutasControllerTest.respondeEnMenosDe3Segundos
+  RutasControllerTest.sinMapaDeCalor
+  RutasControllerTest.unaSolaAlternativa
+  RutasControllerTest.noRegistraLasCoordenadas(CapturedOutput)
+  RutasControllerTest.osrmColgado
+  RutasControllerTest.devuelveLasTresRutas
+  RutasControllerTest.sinRuta
+  RutasControllerTest.origenFueraDeMalaga
+  RutasIT.calculaLasRutasSinSesion
+  RutasIT.calculaLasRutasSinSesion

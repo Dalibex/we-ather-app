@@ -1,0 +1,8 @@
+maven_exit=0
+total=108 fallan=6
+  MinimizacionAnonimatoIT.TP4_lasCoordenadasNoAparecenEnLosLogs(CapturedOutput)
+  ValidacionEntradasTest.TV5_respuestaDeError_noExponeTrazasClasesUrlDeOsrmNiCoordenadas(String, String)[1]
+  ValidacionEntradasTest.TV2_origenFueraDeMalaga_devuelve400SinLlamarAOsrm
+  ValidacionEntradasTest.TV3_destinoJustoFueraDelBorde_devuelve400SinLlamarAOsrm
+  ValidacionEntradasTest.TV3_destinoFueraDeMalaga_devuelve400SinLlamarAOsrm
+  MinimizacionAnonimatoIT.TP4_lasCoordenadasNoAparecenEnLosLogs(CapturedOutput)

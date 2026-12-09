@@ -1,0 +1,23 @@
+maven_exit=0
+total=108 fallan=21
+  MinimizacionAnonimatoIT.TP4_lasCoordenadasNoAparecenEnLosLogs(CapturedOutput)
+  ValidacionEntradasTest.TV5_respuestaDeError_noExponeTrazasClasesUrlDeOsrmNiCoordenadas(String, String)[1]
+  ValidacionEntradasTest.TV5_respuestaDeError_noExponeTrazasClasesUrlDeOsrmNiCoordenadas(String, String)[2]
+  ValidacionEntradasTest.TV5_respuestaDeError_noExponeTrazasClasesUrlDeOsrmNiCoordenadas(String, String)[3]
+  ValidacionEntradasTest.TV5_respuestaDeError_noExponeTrazasClasesUrlDeOsrmNiCoordenadas(String, String)[4]
+  ValidacionEntradasTest.TV4_cuerpoMalFormado_devuelve400SinLlamarAOsrm(String, String)[1]
+  ValidacionEntradasTest.TV4_cuerpoMalFormado_devuelve400SinLlamarAOsrm(String, String)[2]
+  ValidacionEntradasTest.TV4_cuerpoMalFormado_devuelve400SinLlamarAOsrm(String, String)[3]
+  ValidacionEntradasTest.TV4_cuerpoMalFormado_devuelve400SinLlamarAOsrm(String, String)[4]
+  ValidacionEntradasTest.TV4_cuerpoMalFormado_devuelve400SinLlamarAOsrm(String, String)[5]
+  ValidacionEntradasTest.TV4_cuerpoMalFormado_devuelve400SinLlamarAOsrm(String, String)[6]
+  ValidacionEntradasTest.TV4_cuerpoMalFormado_devuelve400SinLlamarAOsrm(String, String)[7]
+  ValidacionEntradasTest.TV4_cuerpoMalFormado_devuelve400SinLlamarAOsrm(String, String)[8]
+  ValidacionEntradasTest.TV4_cuerpoMalFormado_devuelve400SinLlamarAOsrm(String, String)[9]
+  ValidacionEntradasTest.TV4_cuerpoMalFormado_devuelve400SinLlamarAOsrm(String, String)[10]
+  ValidacionEntradasTest.TV4_cuerpoMalFormado_devuelve400SinLlamarAOsrm(String, String)[11]
+  ValidacionEntradasTest.TV2_origenFueraDeMalaga_devuelve400SinLlamarAOsrm
+  ValidacionEntradasTest.TV3_destinoJustoFueraDelBorde_devuelve400SinLlamarAOsrm
+  ValidacionEntradasTest.TV4_sinCuerpo_devuelve400SinLlamarAOsrm
+  ValidacionEntradasTest.TV3_destinoFueraDeMalaga_devuelve400SinLlamarAOsrm
+  MinimizacionAnonimatoIT.TP4_lasCoordenadasNoAparecenEnLosLogs(CapturedOutput)
