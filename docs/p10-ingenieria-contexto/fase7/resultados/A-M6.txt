@@ -1,0 +1,4 @@
+maven_exit=0
+total=75 fallan=2
+  OsrmClienteTest.osrmLento
+  RutasControllerTest.osrmColgado

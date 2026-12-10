@@ -1,0 +1,249 @@
+@startuml
+' Domain Security Model (DSM) del módulo «Cálculo y muestra de las rutas» (HU-08, HU-09, HU-10).
+' Exportado de Visual Paradigm con el plugin PlantUML y completado a mano donde el plugin no exporta.
+' Notación:
+'   <<securitypattern>>: patrón de seguridad, con su objetivo, ámbito y la amenaza (MOBJ del Secure Tropos).
+'   <<parameter>>: parámetros del patrón, con los valores acordados por el grupo; van en la configuración.
+'   <<securityproperty>>: propiedad que debe cumplir la implementación (compuesta en el patrón, *--).
+'   <<test>>: prueba; la flecha «verifies» va de la prueba a la propiedad que comprueba.
+'   <<securitygoal>>: objetivo de seguridad del Secure Tropos que el patrón satisface («satisfies»).
+'   <<sud>>: el módulo que se desarrolla; aplica los tres patrones («applies»).
+hide empty methods
+hide circle
+skinparam class {
+  BackgroundColor<<securitypattern>> #9FD4FF
+  BackgroundColor<<securityproperty>> #FFF2B3
+  BackgroundColor<<test>> #C8F0C8
+  BackgroundColor<<parameter>> #EEEEEE
+  BackgroundColor<<securitygoal>> #FFFFFF
+}
+package "P3 Limitación de Peticiones y Degradación Controlada" as PK3 {
+  class "Limitación de peticiones" as Limitaci_n_de_peticiones <<securitypattern>> {
+    objetivo = mantener el cálculo disponible ante un
+    {field} exceso de peticiones y proteger OSRM (MIT-02)
+    ámbito = POST /api/rutas y cliente de OSRM
+    amenaza = MOBJ-02
+  }
+  class "Parámetros de P3" as Par_metros_de_P3 <<parameter>> {
+    máximas peticiones por cliente = 20
+    {field} ventana = 60 s (fija)
+    {field} clave de cliente = dirección IP de la conexión
+    {field} (no X-Forwarded-For)
+    timeout de OSRM = 2 s
+    tiempo máximo de respuesta = 3 s en local
+  }
+  class "PR-1 Conteo por cliente" as PR_1_Conteo_por_cliente <<securityproperty>> {
+    el servidor cuenta las peticiones de cada
+    cliente dentro de la ventana
+  }
+  class "PR-2 Rechazo al superar el límite" as PR_2_Rechazo_al_superar_el_l_mite <<securityproperty>> {
+    por encima de máximas peticiones responde 429 con
+    Retry-After y no llama a OSRM
+  }
+  class "PR-3 Recuperación" as PR_3_Recuperaci_n <<securityproperty>> {
+    al acabar la ventana el cliente vuelve a ser
+    atendido; un cliente no afecta a los demás
+  }
+  class "PR-4 Fallo de OSRM controlado" as PR_4_Fallo_de_OSRM_controlado <<securityproperty>> {
+    si OSRM falla o supera su timeout, responde 503
+    con un mensaje claro dentro del tiempo máximo
+  }
+  class "PR-5 Registro de rechazos" as PR_5_Registro_de_rechazos <<securityproperty>> {
+    los rechazos por límite quedan en el registro de
+    {field} accesos (fecha, acción, IP) sin origen ni destino
+  }
+  class "TR-1" as TR_1 <<test>> {
+    máximas peticiones de un cliente en la ventana
+    esperado todas 200
+  }
+  class "TR-2" as TR_2 <<test>> {
+    una petición más en la misma ventana
+    esperado 429 con Retry-After y OSRM no la recibe
+  }
+  class "TR-3" as TR_3 <<test>> {
+    {field} tras TR-2, pasa la ventana (reloj simulado)
+    esperado 200
+  }
+  class "TR-4" as TR_4 <<test>> {
+    con el cliente A bloqueado, pide el cliente B
+    esperado 200
+  }
+  class "TR-5" as TR_5 <<test>> {
+    OSRM simulado que tarda más que su timeout
+    y otro que responde 500
+    esperado 503 dentro del tiempo máximo
+  }
+  class "TR-6" as TR_6 <<test>> {
+    revisar el registro tras TR-2
+    esperado hay una entrada del rechazo y no
+    contiene las coordenadas
+  }
+}
+package "P2 Minimización y Anonimato de las Consultas" as PK2 {
+  class "Minimización y anonimato de las consultas" as Minimizaci_n_y_anonimato_de_las_consultas <<securitypattern>> {
+    objetivo = que nadie pueda saber qué ruta pidió
+    {field} un usuario (OBJ-U08, docs/privacidad.md)
+    ámbito = POST /api/rutas, cliente de OSRM,
+    logs y base de datos del servidor
+    amenaza = MOBJ-01
+  }
+  class "PP-1 Sin cuenta" as PP_1_Sin_cuenta <<securityproperty>> {
+    el cálculo de rutas responde sin token
+    ni sesión iniciada
+  }
+  class "PP-2 Sin asociación a la cuenta" as PP_2_Sin_asociaci_n_a_la_cuenta <<securityproperty>> {
+    si la petición trae un token, la consulta
+    no se asocia al usuario
+  }
+  class "PP-3 Sin persistencia" as PP_3_Sin_persistencia <<securityproperty>> {
+    origen y destino no se guardan
+    en ninguna tabla
+  }
+  class "PP-4 Sin registro en logs" as PP_4_Sin_registro_en_logs <<securityproperty>> {
+    origen y destino no aparecen en los logs,
+    tampoco en errores ni excepciones
+  }
+  class "PP-5 Solo el motor propio" as PP_5_Solo_el_motor_propio <<securityproperty>> {
+    las coordenadas solo se envían al OSRM
+    {field} alojado por WEather (URL de la configuración)
+  }
+  class "TP-1" as TP_1 <<test>> {
+    petición válida sin cabecera Authorization
+    esperado 200
+  }
+  class "TP-2" as TP_2 <<test>> {
+    petición válida con el token de un usuario de prueba
+    esperado misma respuesta que sin token y ninguna
+    fila nueva ligada a ese usuario
+  }
+  class "TP-3" as TP_3 <<test>> {
+    contar filas de todas las tablas antes y
+    {field} después de calcular una ruta (Testcontainers)
+    esperado ninguna tabla cambia ni contiene
+    las coordenadas
+  }
+  class "TP-4" as TP_4 <<test>> {
+    capturar los logs en una petición válida, una
+    inválida y una con OSRM caído
+    esperado las coordenadas no aparecen en ningún caso
+  }
+  class "TP-5" as TP_5 <<test>> {
+    servidor simulado en la URL de OSRM configurada
+    esperado recibe la única llamada saliente
+    con las coordenadas
+  }
+}
+package "P1 Validación de entradas" as PK1 {
+  class "Validación de entradas" as Validaci_n_de_entradas <<securitypattern>> {
+    objetivo = rechazar, antes de calcular nada, toda
+    petición que no sea un par de coordenadas válidas
+    dentro de Málaga
+    ámbito = cuerpo de POST /api/rutas, en el servidor
+    {field} (la validación en la app no sustituye a esta)
+    amenaza = MOBJ-05
+  }
+  class "LIMITE_MALAGA" <<parameter>> {
+    oeste = -4.65
+    este = -4.25
+    sur = 36.60
+    norte = 36.85
+    {field} origen = mismo rectángulo que Tesela.java
+  }
+  class "PV-1 Formato" as PV_1_Formato <<securityproperty>> {
+    origen y destino son obligatorios y lat y lon
+    {field} son números finitos (sin null, NaN ni texto)
+  }
+  class "PV-2 Dentro de Málaga" as PV_2_Dentro_de_M_laga <<securityproperty>> {
+    origen y destino están dentro de LIMITE_MALAGA
+  }
+  class "PV-3 Rechazo temprano" as PV_3_Rechazo_temprano <<securityproperty>> {
+    una petición inválida devuelve 400 con un mensaje
+    claro y no llega a llamar a OSRM ni al mapa de calor
+  }
+  class "PV-4 Errores sin detalles" as PV_4_Errores_sin_detalles <<securityproperty>> {
+    la respuesta de error no expone trazas, nombres de
+    clases ni la URL de OSRM, ni repite las coordenadas
+  }
+  class "TV-1" as TV_1 <<test>> {
+    petición con origen y destino válidos en Málaga
+    esperado 200 con tres rutas según el contrato
+  }
+  class "TV-2" as TV_2 <<test>> {
+    {field} origen fuera de Málaga (p. ej. Sevilla)
+    esperado 400 y OSRM no recibe ninguna llamada
+  }
+  class "TV-3" as TV_3 <<test>> {
+    destino fuera de Málaga
+    esperado 400 y OSRM no recibe ninguna llamada
+  }
+  class "TV-4" as TV_4 <<test>> {
+    falta el destino / lat no numérica / JSON mal formado
+    esperado 400 en cada caso, sin llamar a OSRM
+  }
+  class "TV-5" as TV_5 <<test>> {
+    cuerpo de la respuesta 400 de TV-2 y TV-4
+    esperado no contiene trazas, clases, URL de OSRM
+    ni las coordenadas enviadas
+  }
+}
+  class "SG-01 Confidencialidad de los trayectos" as SG_01_Confidencialidad_de_los_trayectos <<securitygoal>> {
+  }
+  class "SG-03 Validez de las entradas" as SG_03_Validez_de_las_entradas <<securitygoal>> {
+  }
+  class "SG-02 Disponibilidad del cálculo" as SG_02_Disponibilidad_del_c_lculo <<securitygoal>> {
+  }
+  class "Módulo de rutas de WEather" as M_dulo_de_rutas_de_WEather <<sud>> {
+    endpoint = POST /api/rutas
+    acceso = sin cuenta
+    entrada = origen {lat, lon}, destino {lat, lon}
+    {field} salida = tres rutas (CORTA, FRESCA, EQUILIBRADA)
+    dependencias = OSRM alojado por WEather, HeatmapReader
+  }
+note "Las pruebas deben comprobar la propiedad de seguridad,\nno solo que el código se ejecuta: p. ej., TV-2 y TR-2\nfallan si OSRM recibe la llamada aunque el código\nde estado sea el correcto." as GMN89
+M_dulo_de_rutas_de_WEather ..> Validaci_n_de_entradas : «applies»
+M_dulo_de_rutas_de_WEather ..> Minimizaci_n_y_anonimato_de_las_consultas : «applies»
+M_dulo_de_rutas_de_WEather ..> Limitaci_n_de_peticiones : «applies»
+Validaci_n_de_entradas ..> SG_03_Validez_de_las_entradas : «satisfies»
+Minimizaci_n_y_anonimato_de_las_consultas ..> SG_01_Confidencialidad_de_los_trayectos : «satisfies»
+Limitaci_n_de_peticiones ..> SG_02_Disponibilidad_del_c_lculo : «satisfies»
+Validaci_n_de_entradas o-- LIMITE_MALAGA
+Validaci_n_de_entradas *-- PV_1_Formato
+Validaci_n_de_entradas *-- PV_2_Dentro_de_M_laga
+Validaci_n_de_entradas *-- PV_3_Rechazo_temprano
+Validaci_n_de_entradas *-- PV_4_Errores_sin_detalles
+PV_2_Dentro_de_M_laga ..> LIMITE_MALAGA : «uses»
+Minimizaci_n_y_anonimato_de_las_consultas *-- PP_1_Sin_cuenta
+Minimizaci_n_y_anonimato_de_las_consultas *-- PP_2_Sin_asociaci_n_a_la_cuenta
+Minimizaci_n_y_anonimato_de_las_consultas *-- PP_3_Sin_persistencia
+Minimizaci_n_y_anonimato_de_las_consultas *-- PP_4_Sin_registro_en_logs
+Minimizaci_n_y_anonimato_de_las_consultas *-- PP_5_Solo_el_motor_propio
+Limitaci_n_de_peticiones o-- Par_metros_de_P3
+Limitaci_n_de_peticiones *-- PR_1_Conteo_por_cliente
+Limitaci_n_de_peticiones *-- PR_2_Rechazo_al_superar_el_l_mite
+Limitaci_n_de_peticiones *-- PR_3_Recuperaci_n
+Limitaci_n_de_peticiones *-- PR_4_Fallo_de_OSRM_controlado
+Limitaci_n_de_peticiones *-- PR_5_Registro_de_rechazos
+TV_1 ..> PV_1_Formato : «verifies»
+TV_1 ..> PV_2_Dentro_de_M_laga : «verifies»
+TV_2 ..> PV_2_Dentro_de_M_laga : «verifies»
+TV_2 ..> PV_3_Rechazo_temprano : «verifies»
+TV_3 ..> PV_2_Dentro_de_M_laga : «verifies»
+TV_3 ..> PV_3_Rechazo_temprano : «verifies»
+TV_4 ..> PV_1_Formato : «verifies»
+TV_4 ..> PV_3_Rechazo_temprano : «verifies»
+TV_5 ..> PV_4_Errores_sin_detalles : «verifies»
+TP_1 ..> PP_1_Sin_cuenta : «verifies»
+TP_2 ..> PP_2_Sin_asociaci_n_a_la_cuenta : «verifies»
+TP_3 ..> PP_3_Sin_persistencia : «verifies»
+TP_4 ..> PP_4_Sin_registro_en_logs : «verifies»
+TP_5 ..> PP_5_Solo_el_motor_propio : «verifies»
+TR_1 ..> PR_1_Conteo_por_cliente : «verifies»
+TR_3 ..> PR_3_Recuperaci_n : «verifies»
+TR_4 ..> PR_3_Recuperaci_n : «verifies»
+TR_5 ..> PR_4_Fallo_de_OSRM_controlado : «verifies»
+TR_6 ..> PR_5_Registro_de_rechazos : «verifies»
+TR_6 ..> PP_4_Sin_registro_en_logs : «verifies»
+GMN89 .. PK3
+TR_2 ..> PR_1_Conteo_por_cliente : «verifies»
+TR_2 ..> PR_2_Rechazo_al_superar_el_l_mite : «verifies»
+@enduml

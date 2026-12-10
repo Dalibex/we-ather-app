@@ -1,0 +1,6 @@
+maven_exit=0
+total=75 fallan=4
+  RutasIT.fueraDeMalagaSinSesion
+  RutasIT.calculaLasRutasSinSesion
+  RutasIT.fueraDeMalagaSinSesion
+  RutasIT.calculaLasRutasSinSesion

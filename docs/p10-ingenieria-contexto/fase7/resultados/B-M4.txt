@@ -1,0 +1,5 @@
+maven_exit=0
+total=108 fallan=3
+  LimitacionPeticionesTest.TR6_trasElRechazo_elRegistroTieneUnaEntradaSinCoordenadas
+  MinimizacionAnonimatoIT.TP4_lasCoordenadasNoAparecenEnLosLogs(CapturedOutput)
+  MinimizacionAnonimatoIT.TP4_lasCoordenadasNoAparecenEnLosLogs(CapturedOutput)

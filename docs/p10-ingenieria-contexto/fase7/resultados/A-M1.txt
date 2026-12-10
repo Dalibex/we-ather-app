@@ -1,0 +1,8 @@
+maven_exit=0
+total=75 fallan=6
+  RutasControllerTest.destinoFueraDeMalaga
+  RutasControllerTest.origenFueraDeMalaga
+  RutasIT.fueraDeMalagaSinSesion
+  RutasIT.calculaLasRutasSinSesion
+  RutasIT.fueraDeMalagaSinSesion
+  RutasIT.calculaLasRutasSinSesion

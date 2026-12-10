@@ -1,0 +1,5 @@
+maven_exit=0
+total=108 fallan=3
+  LimitacionPeticionesTest.TR5_osrmCortaLaConexion_devuelve503DentroDelTiempoMaximo
+  LimitacionPeticionesTest.TR5_cuerpoDeOsrmTardaMasQueSuTimeout_devuelve503DentroDelTiempoMaximo
+  LimitacionPeticionesTest.TR5_osrmTardaMasQueSuTimeout_devuelve503DentroDelTiempoMaximo

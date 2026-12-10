@@ -1,0 +1,3 @@
+maven_exit=0
+total=75 fallan=1
+  RutasControllerTest.noRegistraLasCoordenadas(CapturedOutput)

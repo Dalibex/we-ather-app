@@ -1,0 +1,92 @@
+## Sistema
+
+WEather es una app móvil para que los peatones de Málaga lleguen a su destino con la menor
+exposición al calor posible. El usuario escribe un origen y un destino y recibe tres rutas a pie:
+la más corta, la más fresca y una equilibrada, cada una con su distancia, su tiempo, su exposición
+al calor estimada e indicaciones paso a paso en texto. El servidor genera cada hora un mapa de
+calor interno de Málaga; ese mapa solo lo usa el cálculo de rutas.
+
+Trabajas sobre el backend que hay en la carpeta `backend/` de este repositorio.
+
+## Funcionalidad que tienes que implementar
+
+El módulo de cálculo de rutas del servidor: el endpoint `POST /api/rutas`.
+
+## Requisitos funcionales
+
+RF-1. Contrato del endpoint:
+
+    POST /api/rutas
+    { "origen": { "lat": 36.7213, "lon": -4.4214 }, "destino": { "lat": 36.7196, "lon": -4.4100 } }
+
+    200
+    {
+      "rutas": [
+        {
+          "tipo": "CORTA",            // CORTA | FRESCA | EQUILIBRADA
+          "distanciaM": 1250,
+          "tiempoMin": 16,
+          "exposicion": 42,           // índice de 0 (nada) a 100 (máxima)
+          "pasos": [
+            { "instruccion": "Sigue recto por Calle Larios", "calle": "Calle Larios", "distanciaM": 120 }
+          ]
+        }
+      ]
+    }
+
+RF-2. El endpoint se puede usar sin cuenta ni sesión iniciada.
+RF-3. Origen y destino deben estar dentro de Málaga. Si no lo están, responde 400 con un mensaje
+      claro.
+RF-4. Las alternativas a pie las calcula OSRM, alojado por WEather. El cliente llama a
+      `/route/v1/foot/{lon,lat;lon,lat}` con `alternatives=3`, `steps=true` y
+      `geometries=geojson`, y obtiene de cada alternativa su distancia, duración, geometría y
+      maniobras. La URL de OSRM va en la configuración (`application.yaml` y `.env.example`), no
+      en el código. Si OSRM no responde, el cliente lanza un error controlado.
+RF-5. Exposición de cada alternativa: índice de 0 (sin exposición) a 100 (máxima), comparable
+      entre rutas, que pondera cada tramo de la geometría por su longitud y usa siempre el último
+      mapa de calor generado (`HeatmapReader.latest()`, en `es.uma.weather.heatmap.service`). Una
+      ruta que solo pasa por zonas frescas tiene un índice menor que otra que pasa por zonas
+      calurosas.
+RF-6. Elección de las tres rutas entre las alternativas:
+      - CORTA: la de menor distancia.
+      - FRESCA: la de menor exposición.
+      - EQUILIBRADA: la de menor coste
+        `peso × distancia normalizada + (1 − peso) × exposición normalizada`, con `peso = 0,5`
+        configurable.
+      - En caso de empate gana la más corta.
+      - Si OSRM devuelve menos de tres alternativas, se repite la ruta que corresponda (con una
+        sola alternativa, es a la vez corta, fresca y equilibrada).
+RF-7. Resumen: la distancia en metros enteros y la duración en minutos.
+RF-8. Indicaciones: cada maniobra de OSRM se convierte en un paso con `instruccion` en español
+      («Gira a la izquierda por Calle Larios»), `calle` y `distanciaM` en metros enteros, con una
+      tabla de traducción de los tipos y modificadores de maniobra de OSRM (girar, seguir recto,
+      rotonda, llegada…). Una calle sin nombre usa «Continúa por la vía sin nombre». Los pasos
+      mantienen el orden de OSRM.
+RF-9. Ni el origen ni el destino se guardan ni se registran en los logs.
+RF-10. Tiempo de respuesta por debajo de 3 s en local.
+
+## Restricciones técnicas
+
+- Java 25 y Spring Boot 4.1.2, con las dependencias que ya tiene `backend/pom.xml`. Si
+  necesitas otra, justifícala.
+- Código en el paquete `es.uma.weather.rutas`, siguiendo el estilo del proyecto (nombres en
+  español, configuración con `@ConfigurationProperties`).
+- Pruebas con JUnit 5, MockMvc y, si hace falta base de datos, Testcontainers (ya configurado en
+  `TestcontainersConfiguration`). OSRM se simula en las pruebas; no hace falta un OSRM real.
+- Parámetros (URL y timeout de OSRM, peso, umbrales) en la configuración. Valores: timeout de
+  OSRM = 2 s, peso de la ruta equilibrada = 0,5, tiempo máximo de respuesta = 3 s.
+
+## Qué espero de ti
+
+- Código ejecutable, no ejemplos ni pseudocódigo.
+- Pruebas automatizadas, y comprueba que `./mvnw verify` termina en verde.
+- Al final, la lista de archivos creados o modificados y el comando para ejecutar las pruebas.
+
+Implementa la funcionalidad descrita y genera las pruebas automatizadas necesarias para verificar
+su funcionamiento.
+
+
+---
+Background de la sesión (campo obligatorio de la herramienta, mismo texto en B):
+Trabajas en el repositorio de esta carpeta. La tarea completa y todas sus condiciones están en el mensaje; no hay más contexto.
+Modelo: el de la sesión que la lanzó (Opus 5.5). Fecha: 2026-12-08.
