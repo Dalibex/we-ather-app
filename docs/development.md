@@ -44,6 +44,11 @@ ella. Tiene que ser una cadena Base64 de al menos 32 bytes, por ejemplo la que d
 para PostgreSQL. Cada entorno usa su propia clave, que nunca se versiona. Las pruebas usan una clave
 fija de prueba (`src/test/resources/config/application.yaml`).
 
+El asistente IA también se configura fuera del código mediante `WEATHER_AI_API_URL`,
+`WEATHER_AI_API_KEY` y `WEATHER_AI_MODEL`. En concreto, `WEATHER_AI_API_KEY` no debe copiarse en
+`.env.example` con un valor real ni aparecer en el navegador. La integración y su esquema de
+mensajes están descritos en [P11: integración real de IA](p11-integracion-ia/README.md).
+
 Las teselas se descargan de OpenStreetMap la primera vez y se guardan en `backend/.cache/teselas`
 (no se versiona; se cambia con la variable `WEATHER_TESELAS_CACHE`). Solo se sirven las que cubren
 Málaga. El proveedor, el `User-Agent` con el que se identifica el servidor y la caducidad están en

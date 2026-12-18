@@ -9,6 +9,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
+- Servidor: asistente IA `HeatAdvice` mediante `POST /api/ai/heat-advice`. Recibe los datos
+  meteorológicos y el `heatScore` de una zona, los envía a una API de chat compatible con
+  OpenAI configurada mediante variables de entorno y devuelve una explicación breve en español.
+  La implementación está documentada en `docs/p11-integracion-ia/README.md`.
 - Base del repositorio: README, guía de contribución, código de conducta, política de seguridad,
   instrucciones para agentes (`AGENTS.md`), plantillas de issue y pull request, y configuración
   común (`.gitignore`, `.gitattributes`, `.editorconfig`).

@@ -45,6 +45,8 @@ cd frontend && pnpm install && pnpm dev:web
   cómo ejercer tus derechos.
 - [Atribuciones](docs/atribuciones.md): recursos de terceros que usa la app y su autoría.
 - [Desarrollo local](docs/development.md): requisitos, arranque y comprobaciones.
+- [Práctica P11: integración real de IA](docs/p11-integracion-ia/README.md): descripción técnica de
+  HeatAdvice, API, prompts, contexto, pruebas y riesgos.
 - [Grabaciones de los Scrum Meetings](docs/dailys/README.md): dónde están y cómo pedir acceso.
 
 ## Contribuir
