@@ -9,6 +9,7 @@ jest.mock('expo-file-system/legacy', () => ({
 }));
 
 import { MapaBase } from './MapaBase';
+import React from 'react';
 
 describe('MapaBase', () => {
   afterEach(() => animateToRegion.mockClear());

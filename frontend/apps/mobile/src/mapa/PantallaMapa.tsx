@@ -2,7 +2,9 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colores } from '../theme/colores';
+import { AsistenteCalor } from '../ia/AsistenteCalor';
 import { MapaBase } from './MapaBase';
+import React from 'react';
 
 interface Props {
   /** Lleva al inicio de sesión a quien entró sin cuenta. */
@@ -12,16 +14,19 @@ interface Props {
    * lugar de para iniciarla.
    */
   onCerrarSesion?: () => void;
+  /** Token JWT necesario para consultar el mapa de calor y pedir recomendaciones. */
+  token?: string | null;
 }
 
 /** Pantalla del mapa: el mapa base de Málaga y un botón pequeño para iniciar o cerrar sesión. */
-export function PantallaMapa({ onIniciarSesion, onCerrarSesion }: Props) {
+export function PantallaMapa({ onIniciarSesion, onCerrarSesion, token }: Props) {
   const margenes = useSafeAreaInsets();
   const sesionIniciada = onCerrarSesion !== undefined;
 
   return (
     <View style={estilos.contenedor}>
       <MapaBase />
+      {token ? <AsistenteCalor token={token} /> : null}
       <Pressable
         accessibilityRole="button"
         onPress={onCerrarSesion ?? onIniciarSesion}

@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { estilosFormulario as estilos } from '../theme/formulario';
 import { CabeceraLogo } from './CabeceraLogo';
 import { PatronBiznagas } from './PatronBiznagas';
+import React from 'react';
 
 interface Props {
   titulo: string;

@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { AccessibilityInfo, Linking } from 'react-native';
 
 import { PantallaRegistro } from './PantallaRegistro';
+import React from 'react';
 
 const CASILLA = 'Tengo 14 años o más y he leído la política de privacidad';
 

@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 import { estilosFormulario as estilos } from '../theme/formulario';
+import React from 'react';
 
 /** Cabecera con el logotipo y la ubicación, común a las pantallas de bienvenida, registro e inicio de sesión. */
 export function CabeceraLogo() {

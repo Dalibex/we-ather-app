@@ -4,6 +4,7 @@ import { AccessibilityInfo, Pressable, StyleSheet, Text, TextInput, View } from 
 import { MarcoAutenticacion } from '../components/MarcoAutenticacion';
 import { colores } from '../theme/colores';
 import { estilosFormulario as estilos } from '../theme/formulario';
+import React from 'react';
 
 /** Lo que el usuario ha escrito en el formulario de inicio de sesión, tal cual, sin validar. */
 export interface DatosInicioSesion {

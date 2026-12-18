@@ -17,6 +17,7 @@ import {
   registrar,
 } from './src/sesion/sesion';
 import type { DatosRegistro } from './src/registro/PantallaRegistro';
+import React from 'react';
 
 const AVISO_CUENTA_CREADA = 'Cuenta creada. Ya puedes iniciar sesión.';
 
@@ -158,6 +159,7 @@ export default function App() {
         <PantallaMapa
           onIniciarSesion={() => abrirAcceso('login', 'mapa')}
           onCerrarSesion={token !== null ? cerrarSesion : undefined}
+          token={token}
         />
       ) : (
         <PantallaBienvenida

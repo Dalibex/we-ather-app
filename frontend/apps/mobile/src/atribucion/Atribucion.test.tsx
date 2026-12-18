@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Linking } from 'react-native';
 
 import { Atribucion } from './Atribucion';
+import React from 'react';
 
 describe('Atribucion', () => {
   afterEach(() => jest.restoreAllMocks());

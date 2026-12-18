@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react-native';
 import { StyleSheet, Text } from 'react-native';
+import React from 'react';
 
 import { MarcoAutenticacion } from './MarcoAutenticacion';
 

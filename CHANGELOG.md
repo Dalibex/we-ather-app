@@ -9,10 +9,16 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
-- Servidor: asistente IA `HeatAdvice` mediante `POST /api/ai/heat-advice`. Recibe los datos
-  meteorológicos y el `heatScore` de una zona, los envía a una API de chat compatible con
-  OpenAI configurada mediante variables de entorno y devuelve una explicación breve en español.
-  La implementación está documentada en `docs/p11-integracion-ia/README.md`.
+- Asistente IA de prevención del calor: endpoint protegido `POST /api/ai/heat-advice`, validación de
+  mediciones, integración con proveedor OpenAI-compatible y acceso desde el mapa móvil para usuarios
+  autenticados. Las mediciones se obtienen del mapa de calor del servidor; la app no inventa valores.
+- Pruebas unitarias del servicio IA con proveedor HTTP simulado, pruebas del contrato y validación del
+  controlador, y prueba móvil de envío del JWT y las mediciones.
+- Documentación de la Práctica 11 en `docs/p11-ia/README.md`, con prompts inicial y mejorado,
+  entradas reproducibles y tabla de comparación pendiente de completar con respuestas reales.
+- Variables de configuración JWT y DeepSeek añadidas a `backend/.env.example`; la clave IA es opcional
+  para arrancar localmente y el endpoint informa HTTP 503 si no está configurada.
+
 - Base del repositorio: README, guía de contribución, código de conducta, política de seguridad,
   instrucciones para agentes (`AGENTS.md`), plantillas de issue y pull request, y configuración
   común (`.gitignore`, `.gitattributes`, `.editorconfig`).

@@ -17,8 +17,8 @@ implementa todas las historias de usuario. No hay versión publicada.
 
 | Parte | Carpeta | Estado |
 | --- | --- | --- |
-| Servidor | `backend/` | Spring Boot con PostgreSQL y PostGIS: health check, teselas del mapa base de Málaga con caché e ingesta de los datos del mapa de calor (Open-Meteo cada hora, OpenStreetMap semanal), generación horaria del mapa de calor interno por zona, lectura de ese mapa para el motor de rutas y registro e inicio de sesión de usuarios con autenticación por token JWT |
-| App móvil | `frontend/apps/mobile/` | Expo: bienvenida, registro con validaciones, inicio y cierre de sesión con el servidor y mapa base de Málaga, al que se llega sin cuenta; las teselas de OpenStreetMap las pide al servidor |
+| Servidor | `backend/` | Spring Boot con PostgreSQL y PostGIS: health check, teselas del mapa base de Málaga con caché e ingesta de los datos del mapa de calor (Open-Meteo cada hora, OpenStreetMap semanal), generación horaria del mapa de calor interno por zona, lectura de ese mapa para el motor de rutas, autenticación JWT y endpoint del asistente IA de prevención del calor |
+| App móvil | `frontend/apps/mobile/` | Expo: bienvenida, registro con validaciones, inicio y cierre de sesión, mapa base de Málaga y asistente IA para consultar recomendaciones preventivas según las mediciones de una zona; el mapa base también se puede consultar sin cuenta |
 | Panel de administración | `frontend/apps/web/` | Esqueleto: Vite y React con una pantalla inicial |
 
 ## Puesta en marcha

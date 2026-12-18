@@ -51,28 +51,20 @@ public class HeatAdviceService {
         }
 
         String context =
-                """
-                Zona: %s
-                Coordenadas: latitud %s, longitud %s
-                Temperatura: %s °C
-                Humedad relativa: %s %%
-                Viento: %s km/h
-                Radiación solar: %s W/m²
-                Índice UV: %s
-                heatScore: %s/100
-                Pregunta: %s
-                """
-                        .formatted(
-                                request.zoneName(),
-                                request.latitude(),
-                                request.longitude(),
-                                request.temperatureC(),
-                                request.relativeHumidityPct(),
-                                request.windSpeedKmh(),
-                                request.radiationWm2(),
-                                request.uvIndex(),
-                                request.heatScore(),
-                                request.question());
+                String.join(
+                        System.lineSeparator(),
+                        "Zona: " + request.zoneName(),
+                        "Coordenadas: latitud "
+                                + request.latitude()
+                                + ", longitud "
+                                + request.longitude(),
+                        "Temperatura: " + request.temperatureC() + " °C",
+                        "Humedad relativa: " + request.relativeHumidityPct() + " %",
+                        "Viento: " + request.windSpeedKmh() + " km/h",
+                        "Radiación solar: " + request.radiationWm2() + " W/m²",
+                        "Índice UV: " + request.uvIndex(),
+                        "heatScore: " + request.heatScore() + "/100",
+                        "Pregunta: " + request.question());
 
         Map<String, Object> payload =
                 Map.of(

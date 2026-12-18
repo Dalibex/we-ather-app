@@ -100,9 +100,9 @@ weather:
 
   # Asistente IA (OpenAI-compatible). La clave nunca se incluye en el repositorio.
   ai:
-    api-url: ${WEATHER_AI_API_URL}
-    api-key: ${WEATHER_AI_API_KEY}
-    model: ${WEATHER_AI_MODEL}
+    api-url: ${WEATHER_AI_API_URL:https://api.deepseek.com}
+    api-key: ${WEATHER_AI_API_KEY:}
+    model: ${WEATHER_AI_MODEL:deepseek-flash}
 
 jwt:
   secret: ${JWT_SECRET}

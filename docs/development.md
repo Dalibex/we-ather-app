@@ -39,10 +39,35 @@ cabecera `Authorization: Bearer <token>`.
 
 El servidor firma esos tokens con la clave de la variable de entorno `JWT_SECRET` y no arranca sin
 ella. Tiene que ser una cadena Base64 de al menos 32 bytes, por ejemplo la que da
-`openssl rand -base64 32`. Ponla en la configuración de ejecución del IDE o al lanzar el servidor
-(`JWT_SECRET=<clave> ./mvnw spring-boot:run`); `.env` no sirve, porque solo lo lee Docker Compose
-para PostgreSQL. Cada entorno usa su propia clave, que nunca se versiona. Las pruebas usan una clave
-fija de prueba (`src/test/resources/config/application.yaml`).
+`openssl rand -base64 32`. Cada entorno usa su propia clave, que nunca se versiona. Las pruebas usan
+una clave fija de prueba (`src/test/resources/config/application.yaml`).
+
+El archivo `.env` lo lee Docker Compose para PostgreSQL, pero Spring Boot no lo carga por sí solo.
+Para que las variables JWT y del proveedor IA lleguen al proceso Java, expórtalas antes de arrancar.
+En PowerShell, desde `backend/`:
+
+```powershell
+Get-Content .env | ForEach-Object {
+    if ($_ -match '^([^#][^=]*)=(.*)$') {
+        [Environment]::SetEnvironmentVariable($matches[1].Trim(), $matches[2].Trim(), 'Process')
+    }
+}
+.\mvnw spring-boot:run
+```
+
+En Bash, desde `backend/`:
+
+```bash
+set -a
+. ./.env
+set +a
+./mvnw spring-boot:run
+```
+
+`WEATHER_AI_API_URL` y `WEATHER_AI_MODEL` tienen valores predeterminados. Si
+`WEATHER_AI_API_KEY` está vacía, el servidor puede arrancar, pero `POST /api/ai/heat-advice`
+responde HTTP 503 hasta configurar una clave válida. La clave del proveedor solo se usa en el
+backend y nunca debe ponerse en `frontend/apps/mobile/.env`.
 
 El asistente IA también se configura fuera del código mediante `WEATHER_AI_API_URL`,
 `WEATHER_AI_API_KEY` y `WEATHER_AI_MODEL`. En concreto, `WEATHER_AI_API_KEY` no debe copiarse en
@@ -116,9 +141,11 @@ pnpm dev:web      # panel de administración en http://localhost:5173
 pnpm dev:mobile   # app móvil con Expo (Expo Go o un emulador)
 ```
 
-La app móvil pide las teselas del mapa al servidor, así que este tiene que estar arrancado. Su
-dirección se configura en `frontend/apps/mobile/.env` (copia `.env.example`), porque en un móvil
-`localhost` es el propio móvil:
+La app móvil pide las teselas del mapa y las recomendaciones IA al servidor, así que este tiene
+que estar arrancado. Su dirección se configura en `frontend/apps/mobile/.env` (copia
+`.env.example`), porque en un móvil `localhost` es el propio móvil. El asistente aparece al iniciar
+sesión; consulta las mediciones de `GET /api/heatmap` y envía la zona elegida a
+`POST /api/ai/heat-advice` con el JWT:
 
 | Dónde se ejecuta la app | `EXPO_PUBLIC_API_URL` |
 | --- | --- |
