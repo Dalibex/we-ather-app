@@ -53,7 +53,7 @@ public class HeatmapScheduler {
      */
     @EventListener(ApplicationReadyEvent.class)
     public void scheduleUrbanRefreshOnStartup() {
-        taskScheduler.schedule(this::refreshUrbanDataIfOutdated, Instant.now());
+        taskScheduler.schedule(this::refreshUrbanDataIfOutdated, Instant.now().plusSeconds(30));
     }
 
     /**
