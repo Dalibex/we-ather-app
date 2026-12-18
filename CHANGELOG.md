@@ -53,6 +53,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
   última observación de Open-Meteo de cada punto, ajustada con los reportes validados (todavía no
   hay ninguno). Las calles de Overpass se recargan cada semana, y al arrancar si faltan o tienen más
   de siete días. Las frecuencias se configuran en `weather.heat.schedule` (T-17.3, T-17.4).
+- Servidor: el motor de rutas lee el mapa de calor interno con `HeatmapReader`, que devuelve el
+  último mapa generado (zonas, cuándo se generó y de cuándo es su dato meteorológico más antiguo) y
+  el calor de cualquier punto de Málaga, que es el de su zona más cercana. Si todavía no hay mapa,
+  no devuelve ninguno (T-17.5).
 - Servidor: el tiempo de Open-Meteo se refresca solo cada hora en punto (`weather.heat.refresco-cron`
   en `application.yaml`). Si Open-Meteo falla, `GET /api/heatmap` sigue devolviendo la última
   observación válida de cada punto (T-20.1).
@@ -64,6 +68,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
   `{codigo, mensaje}`. Las rutas protegidas
   piden un token JWT (`Authorization: Bearer`) firmado con la clave de `JWT_SECRET`, que sustituye a
   la autenticación HTTP Basic; el inicio de sesión que entrega el token llega con la T-02.3 (T-01.2).
+- Servidor: inicio de sesión con `POST /api/v1/sesiones`, público. Recibe `{correo, contrasena}` y,
+  si coinciden con una cuenta, responde `200` con `{token, tipo: "Bearer"}`. Si no coinciden,
+  responde `401` con el mismo mensaje genérico exista o no el correo, y si falta un dato, `400`. El
+  token lleva como sujeto el id del usuario y no su correo, porque cualquiera que lo tenga puede leer
+  su contenido; los tokens anteriores, con el correo, dejan de valer (HU-02, T-02.3).
 - App móvil: la app abre en una pantalla de bienvenida con «Iniciar sesión», «Crear cuenta» y
   «Continuar sin cuenta», que lleva al mapa. Desde el mapa, un botón pequeño abre el inicio de sesión
   (T-01.1).
@@ -77,6 +86,14 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
   campo. Si el correo ya está registrado lo dirá el servidor (HU-01, T-01.3).
 - App móvil: pantalla de inicio de sesión con correo y contraseña. Todavía no autentica ni envía las
   credenciales al servidor (HU-02, T-02.1).
+- App móvil: el registro envía la cuenta al servidor (`POST /api/v1/usuarios`). Si se crea, lleva al
+  inicio de sesión con el correo escrito y el aviso «Cuenta creada. Ya puedes iniciar sesión.»; si el
+  correo ya tiene cuenta, lo dice en el propio registro (HU-02, T-02.3).
+- App móvil: el inicio de sesión se conecta con el servidor. Con credenciales correctas guarda el
+  token en el almacén cifrado del móvil (`expo-secure-store`) y lleva al mapa; si no, muestra «Correo o
+  contraseña incorrectos» o un aviso si no hay conexión. Al abrir la app, una sesión guardada y sin
+  caducar lleva directamente al mapa. En el mapa, «Iniciar sesión» pasa a ser «Cerrar sesión», que
+  borra el token (HU-02, T-02.3).
 - App móvil: el registro y el inicio de sesión se enlazan entre sí y conservan el correo escrito al
   pasar de una a otra; el botón o gesto «atrás» de Android vuelve a la pantalla anterior; el
   formulario se desplaza si no cabe y se aparta del teclado.
