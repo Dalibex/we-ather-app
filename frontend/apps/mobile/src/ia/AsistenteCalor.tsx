@@ -1,3 +1,4 @@
+import React from 'react';
 import { useMemo, useState } from 'react';
 import {
   ActivityIndicator,
@@ -12,7 +13,6 @@ import {
 
 import { URL_API } from '../config';
 import { colores } from '../theme/colores';
-import React from 'react';
 
 interface CeldaCalor {
   name: string;
