@@ -72,7 +72,7 @@ backend y nunca debe ponerse en `frontend/apps/mobile/.env`.
 El asistente IA también se configura fuera del código mediante `WEATHER_AI_API_URL`,
 `WEATHER_AI_API_KEY` y `WEATHER_AI_MODEL`. En concreto, `WEATHER_AI_API_KEY` no debe copiarse en
 `.env.example` con un valor real ni aparecer en el navegador. La integración y su esquema de
-mensajes están descritos en [P11: integración real de IA](p11-integracion-ia/README.md).
+mensajes están descritos en [P11: integración real de IA](entregables/p11-ia-integracion/README.md).
 
 Las teselas se descargan de OpenStreetMap la primera vez y se guardan en `backend/.cache/teselas`
 (no se versiona; se cambia con la variable `WEATHER_TESELAS_CACHE`). Solo se sirven las que cubren

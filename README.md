@@ -36,18 +36,21 @@ cd frontend && pnpm install && pnpm dev:web
 
 ## Documentación
 
-- [ConOps](docs/PDF%20Entregados/DocumentoConOps.pdf): propósito, actores, objetivos y alcance
+- [ConOps](docs/entregables/p01-tropos-conops/conops.md): propósito, actores, objetivos y alcance
   (MoSCoW).
-- [Diagrama Tropos](docs/ESQUEMA_TROPOS.png): dependencias entre actores y objetivos.
-- [Práctica 3-6: Gestión](docs/PDF%20Entregados/Pr%C3%A1ctica%203-6%20Gesti%C3%B3n.pdf):
+- [Diagrama Tropos](docs/entregables/p01-tropos-conops/diagrama-tropos.png): dependencias entre
+  actores y objetivos.
+- [Práctica 3-6: Gestión](docs/entregables/p03-06-gestion/gestion-practicas-3-6.md):
   priorización, planificación del Sprint 1, métricas y proceso Scrum.
 - [Política de privacidad](docs/privacidad.md): qué datos trata la app, durante cuánto tiempo y
   cómo ejercer tus derechos.
 - [Atribuciones](docs/atribuciones.md): recursos de terceros que usa la app y su autoría.
 - [Desarrollo local](docs/development.md): requisitos, arranque y comprobaciones.
-- [Práctica P11: integración real de IA](docs/p11-integracion-ia/README.md): descripción técnica de
-  HeatAdvice, API, prompts, contexto, pruebas y riesgos.
-- [Grabaciones de los Scrum Meetings](docs/dailys/README.md): dónde están y cómo pedir acceso.
+- [Entregables de la asignatura](docs/entregables/README.md): los entregables de las prácticas,
+  entre ellos el plan Open Source (P9), la ingeniería de contexto (P10) y la integración de IA
+  (P11).
+- [Grabaciones de los Scrum Meetings](docs/entregables/dailies/README.md): dónde están y cómo pedir
+  acceso.
 
 ## Contribuir
 

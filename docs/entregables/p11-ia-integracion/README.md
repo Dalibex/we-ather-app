@@ -2,7 +2,7 @@
 
 Este documento es el entregable técnico de la Práctica 11. Describe el componente **HeatAdvice**,
 el asistente de prevención del calor que WEather integra con un servicio externo de IA. El código
-está en la rama `feature/implementacion-IA` (PR #90).
+entra en el proyecto con la PR #90.
 
 El documento sigue los 8 puntos que pide el guion:
 
@@ -178,13 +178,13 @@ correcta no garantiza que el texto sea correcto, relevante o no inventado.
 
 La integración del servidor consta de cuatro clases:
 
-- [HeatAdviceController.java](../../backend/src/main/java/es/uma/weather/ia/HeatAdviceController.java):
+- [HeatAdviceController.java](../../../backend/src/main/java/es/uma/weather/ia/HeatAdviceController.java):
   expone `POST /api/ai/heat-advice` y valida el cuerpo;
-- [HeatAdviceRequest.java](../../backend/src/main/java/es/uma/weather/ia/HeatAdviceRequest.java):
+- [HeatAdviceRequest.java](../../../backend/src/main/java/es/uma/weather/ia/HeatAdviceRequest.java):
   define los datos enviados y sus rangos;
-- [HeatAdviceResponse.java](../../backend/src/main/java/es/uma/weather/ia/HeatAdviceResponse.java):
+- [HeatAdviceResponse.java](../../../backend/src/main/java/es/uma/weather/ia/HeatAdviceResponse.java):
   devuelve la zona, el consejo y el modelo usado;
-- [HeatAdviceService.java](../../backend/src/main/java/es/uma/weather/ia/HeatAdviceService.java):
+- [HeatAdviceService.java](../../../backend/src/main/java/es/uma/weather/ia/HeatAdviceService.java):
   construye el contexto, llama al proveedor, valida la estructura y extrae el texto.
 
 `HeatAdviceService` procesa cada petición en este orden:
@@ -200,7 +200,7 @@ Si la llamada lanza `RestClientException`, el servicio responde `502`.
 
 ### App móvil
 
-[AsistenteCalor.tsx](../../frontend/apps/mobile/src/ia/AsistenteCalor.tsx) muestra el resultado
+[AsistenteCalor.tsx](../../../frontend/apps/mobile/src/ia/AsistenteCalor.tsx) muestra el resultado
 dentro de la app. `PantallaMapa` lo muestra solo cuando hay un token de sesión. El flujo es este:
 
 1. Al pulsar **Consejos para el calor**, la app pide `GET /api/heatmap` con el JWT y lista las
@@ -226,8 +226,7 @@ muestra un mensaje propio para cada fallo:
 ### Prompt inicial
 
 Es la versión de referencia sencilla que se compara con el prompt mejorado. No se usa en
-producción. Está en el script
-[comparar-prompts.ps1](../p11-ia/comparar-prompts.ps1):
+producción. Está en el script [comparar-prompts.ps1](comparar-prompts.ps1):
 
 ```text
 Eres un asistente de prevención del calor. Explica al usuario el nivel de calor de la zona usando
@@ -313,11 +312,10 @@ Las dos entradas son escenarios sintéticos controlados, no observaciones meteor
 
 #### Ejecución
 
-El script [comparar-prompts.ps1](../p11-ia/comparar-prompts.ps1) envía las dos entradas al
-proveedor con los dos prompts. Usa el mismo modelo (`WEATHER_AI_MODEL`), temperatura 0,3 y un
-máximo de 260 tokens. Hace cuatro peticiones y guarda en un JSON con fecha, en `docs/p11-ia/`, la
-respuesta, el modelo, la versión del prompt y la entrada de cada una. No imprime ni guarda la
-clave API.
+El script [comparar-prompts.ps1](comparar-prompts.ps1) envía las dos entradas al proveedor con
+los dos prompts. Usa el mismo modelo (`WEATHER_AI_MODEL`), temperatura 0,3 y un máximo de 260
+tokens. Hace cuatro peticiones y guarda en un JSON con fecha, en esta misma carpeta, la respuesta,
+el modelo, la versión del prompt y la entrada de cada una. No imprime ni guarda la clave API.
 
 Desde la raíz del repositorio, carga las variables de `backend/.env` y ejecuta el script:
 
@@ -327,7 +325,7 @@ Get-Content .\backend\.env | ForEach-Object {
         [Environment]::SetEnvironmentVariable($matches[1].Trim(), $matches[2].Trim(), 'Process')
     }
 }
-.\docs\p11-ia\comparar-prompts.ps1
+.\docs\entregables\p11-ia-integracion\comparar-prompts.ps1
 ```
 
 ### Resultados de la comparación
@@ -498,7 +496,7 @@ proveedor podría tratar datos personales o información confidencial.
 **Mitigación:** no enviar identidad, token, rutas completas ni datos personales, y mantener una
 lista explícita de campos. Hay que revisar las condiciones de conservación y privacidad del
 proveedor. Antes de activar la función hay que informar al usuario en
-[docs/privacidad.md](../privacidad.md), que todavía no menciona este proveedor.
+[docs/privacidad.md](../../privacidad.md), que todavía no menciona este proveedor.
 
 ### 3. Dependencia y disponibilidad
 
