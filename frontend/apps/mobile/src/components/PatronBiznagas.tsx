@@ -1,6 +1,5 @@
 import { Image, StyleSheet, View } from 'react-native';
 import iconoBiznaga from '../../assets/icono-biznaga-malaga.png';
-import React from 'react';
 
 /** Patrón decorativo de biznagas para el fondo. */
 export function PatronBiznagas() {

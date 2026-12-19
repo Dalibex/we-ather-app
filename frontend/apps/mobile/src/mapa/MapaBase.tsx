@@ -7,7 +7,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Atribucion } from '../atribucion/Atribucion';
 import { URL_API } from '../config';
 import { ZOOM_MINIMO_MALAGA, ajustarAMalaga } from './limiteMalaga';
-import React from 'react';
 
 /** Vista inicial: el centro de Málaga, con unos 5 km de alto. */
 const REGION_MALAGA: Region = {

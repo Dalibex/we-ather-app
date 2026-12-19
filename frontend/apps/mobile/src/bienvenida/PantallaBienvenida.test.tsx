@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { PantallaBienvenida } from './PantallaBienvenida';
-import React from 'react';
 
 function renderPantalla(props: Partial<Parameters<typeof PantallaBienvenida>[0]> = {}) {
   return render(

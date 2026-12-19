@@ -1,5 +1,4 @@
 import { Linking, StyleSheet, Text, View } from 'react-native';
-import React from 'react';
 
 /**
  * Proveedores de datos abiertos que usa WEather, con el texto que cada uno pide mostrar y el enlace

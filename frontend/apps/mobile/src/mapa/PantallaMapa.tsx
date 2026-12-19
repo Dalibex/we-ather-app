@@ -4,7 +4,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colores } from '../theme/colores';
 import { AsistenteCalor } from '../ia/AsistenteCalor';
 import { MapaBase } from './MapaBase';
-import React from 'react';
 
 interface Props {
   /** Lleva al inicio de sesión a quien entró sin cuenta. */

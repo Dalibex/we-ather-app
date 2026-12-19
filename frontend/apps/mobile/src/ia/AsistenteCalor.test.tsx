@@ -1,7 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import { AsistenteCalor } from './AsistenteCalor';
-import React from 'react';
 
 const celda = {
   name: 'Centro',

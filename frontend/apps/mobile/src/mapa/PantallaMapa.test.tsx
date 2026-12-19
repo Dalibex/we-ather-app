@@ -5,7 +5,6 @@ jest.mock('expo-file-system/legacy', () => ({
 }));
 
 import { PantallaMapa } from './PantallaMapa';
-import React from 'react';
 
 describe('PantallaMapa', () => {
   it('muestra el mapa base con un botón para iniciar sesión', async () => {

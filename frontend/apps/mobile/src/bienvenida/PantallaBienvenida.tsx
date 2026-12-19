@@ -3,7 +3,6 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 import { MarcoAutenticacion } from '../components/MarcoAutenticacion';
 import { colores } from '../theme/colores';
 import { estilosFormulario as estilos } from '../theme/formulario';
-import React from 'react';
 
 interface Props {
   onIniciarSesion: () => void;

@@ -1,4 +1,3 @@
-import React from 'react';
 import { useMemo, useState } from 'react';
 import {
   ActivityIndicator,
@@ -182,10 +181,7 @@ export function AsistenteCalor({ token }: Props) {
                         setZonaSeleccionada(zona);
                         setConsejo(null);
                       }}
-                      style={[
-                        estilos.zona,
-                        zonaSeleccionada === zona && estilos.zonaSeleccionada,
-                      ]}
+                      style={[estilos.zona, zonaSeleccionada === zona && estilos.zonaSeleccionada]}
                     >
                       <Text style={estilos.textoZona}>{zona.name}</Text>
                       <Text style={estilos.puntuacion}>

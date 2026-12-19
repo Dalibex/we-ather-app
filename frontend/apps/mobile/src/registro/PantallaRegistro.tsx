@@ -13,7 +13,6 @@ import { MarcoAutenticacion } from '../components/MarcoAutenticacion';
 import { colores } from '../theme/colores';
 import { estilosFormulario as estilos } from '../theme/formulario';
 import { type ErroresRegistro, validarRegistro } from './validacionRegistro';
-import React from 'react';
 
 /** La política vive en docs/privacidad.md; la app abre la versión publicada en main. */
 const URL_POLITICA_PRIVACIDAD =
