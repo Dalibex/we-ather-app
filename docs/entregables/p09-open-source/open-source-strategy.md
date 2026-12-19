@@ -36,10 +36,10 @@ utilizar WEather.
 | Panel de administración web desarrollado con React y Vite (hoy, un esqueleto). | Publicar. |
 | Tests, migraciones de base de datos y configuración de arranque (Docker Compose, `.env.example`). | Publicar. |
 | Documentación técnica, fuentes de datos y atribuciones. | Publicar. |
-| ConOps y Práctica 3-6 (`docs/ConOps.md`, `docs/Practica_3-6_Gestion.md`). | Publicar: el MoSCoW del ConOps fija el alcance de la 1.0 y el triage de propuestas (Equipo C) depende de él. |
+| ConOps y Práctica 3-6 (`docs/entregables/p01-tropos-conops/conops.md`, `docs/entregables/p03-06-gestion/gestion-practicas-3-6.md`). | Publicar: el MoSCoW del ConOps fija el alcance de la 1.0 y el triage de propuestas (Equipo C) depende de él. |
 | Credenciales, tokens, contraseñas y claves privadas. | Excluir. |
 | Datos personales de usuarios y configuraciones con información sensible. | Excluir. |
-| Grabaciones de las reuniones Scrum. | Excluir. No están en el repositorio: `docs/dailys/README.md` solo explica cómo pedir acceso. |
+| Grabaciones de las reuniones Scrum. | Excluir. No están en el repositorio: `docs/entregables/dailies/README.md` solo explica cómo pedir acceso. |
 
 Se publicarán los componentes necesarios para que una persona externa pueda ejecutar el proyecto y
 comprender su arquitectura.

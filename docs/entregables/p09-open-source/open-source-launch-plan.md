@@ -60,7 +60,7 @@ Revisión sobre `main` (58231d9) y la rama `docs/p9-preparacion-comunidad`.
 | 8 | D ↔ B | D no tenía en cuenta que la API gratuita de Open-Meteo es solo no comercial ni que `tile.openstreetmap.org` no admite apps publicadas | D lo añade al modelo de sostenibilidad y a por qué se descarta el SaaS |
 | 9 | B ↔ C | B daba el arranque rápido del README como roto; C ya lo arregla en su rama | B indica qué parte resuelve C y qué queda pendiente |
 | 10 | B ↔ C | La *good first issue* 1 de C (pantalla de créditos) es a la vez un requisito para publicar (B, riesgo 2) | Sigue como *good first issue*, pero si nadie de fuera la coge en dos semanas, la hace el equipo antes de la release |
-| 11 | C ↔ repositorio | La rama de C enlaza el ConOps y la Práctica 3-6 en `docs/PDF Entregados/`, que la rama `docs/modificacion-pdf` sustituye por Markdown | Se fusiona primero `docs/modificacion-pdf` y C actualiza los enlaces antes de fusionar |
+| 11 | C ↔ repositorio | La rama de C enlaza el ConOps y la Práctica 3-6 en `docs/PDF Entregados/`, que la rama `docs/modificacion-pdf` sustituye por Markdown | Hecho: el ConOps y la Práctica 3-6 pasaron a Markdown en `docs/entregables/` y C actualizó los enlaces antes de fusionar |
 | 12 | C ↔ repositorio | `docs/atribuciones.md` dice que WEather «no se publica» | Se corrige junto al riesgo 1 de C (licencia del icono) |
 
 ## 3. Roadmap de apertura
@@ -79,7 +79,7 @@ El roadmap tiene tres fases consecutivas. Cada una empieza cuando termina la ant
 | --- | --- | --- | --- |
 | Resolver secretos | B no encuentra secretos reales en el código ni en el historial. Se mantiene el bloqueo de `.env` en CI y la clave JWT de pruebas sigue marcada como tal | Equipo B | B §2 |
 | Elegir licencia | MIT (hecho). Resolver la licencia del icono de Flaticon y corregir `docs/atribuciones.md` | Equipo C | C §1, §7 |
-| Preparar documentación | Fusionar `docs/modificacion-pdf` y después `docs/p9-preparacion-comunidad`. `.env` único y arranque sin cargar Overpass. Pantalla de créditos | Equipos B y C | B riesgo 1, C §2 |
+| Preparar documentación | ~~Fusionar `docs/p9-preparacion-comunidad`~~ (hecho). Arranque sin cargar Overpass. Pantalla de créditos | Equipos B y C | B riesgo 1, C §2 |
 | Revisar dependencias | Decidir el proveedor de teselas y el plan de Open-Meteo. Que cada job de CI falle si falta su parte | Equipo B | B §3, riesgos 2 y 3 |
 | Gobernanza inicial | `GOVERNANCE.md`, `CODEOWNERS` con dos responsables por módulo, suplente del PO y al menos dos administradores del repositorio | Equipo D | D, acciones 1–3 |
 
@@ -129,5 +129,5 @@ Se revisan cada mes con los datos de GitHub (*Insights* e issues).
 | Acción | Quién | Cuándo |
 | --- | --- | --- |
 | Validar este plan y los cuatro documentos en la próxima reunión del equipo | Todo el equipo | Antes de publicar |
-| Fusionar `docs/modificacion-pdf` y, después, `docs/p9-preparacion-comunidad` | Equipo C con revisión | Antes de publicar |
+| ~~Fusionar `docs/p9-preparacion-comunidad`~~ (hecho) | Equipo C con revisión | Antes de publicar |
 | Crear las issues de las tareas de *Antes de publicar* para seguirlas en el tablero | PO | Antes de publicar |

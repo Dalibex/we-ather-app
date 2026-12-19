@@ -128,7 +128,7 @@ un proyecto queda expuesto si un solo actor controla sus recursos.
 3. Crear `CODEOWNERS` con dos responsables por módulo y revisar los permisos de administración del
    repositorio y de los servicios.
 4. ~~Confirmar quién aplica el código de conducta~~: hecho por el Equipo C (tres responsables en
-   `CODE_OF_CONDUCT.md`, rama `docs/p9-preparacion-comunidad`).
+   `CODE_OF_CONDUCT.md`).
 5. Indicar en el README el nivel de soporte (sin prometer alojamiento ni tiempos de respuesta que no
    podamos cumplir) y el estado de mantenimiento.
 6. Revisar cada mes los indicadores de salud del plan común (`open-source-launch-plan.md`). La

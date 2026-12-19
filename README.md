@@ -72,9 +72,9 @@ set -a && . ./.env && set +a && ./mvnw spring-boot:run
 cd frontend && pnpm install && pnpm dev:web
 ```
 
-En PowerShell, la guía de desarrollo explica cómo exportar las variables de `.env` antes de
-arrancar el servidor. El asistente IA necesita además `WEATHER_AI_API_KEY`; sin ella, el servidor
-arranca igual y solo ese endpoint responde HTTP 503.
+En PowerShell, la [guía de desarrollo](docs/development.md#servidor) explica cómo exportar las
+variables de `.env` antes de arrancar el servidor. El asistente IA necesita además
+`WEATHER_AI_API_KEY`; sin ella, el servidor arranca igual y solo ese endpoint responde HTTP 503.
 
 ## 📚 Documentación
 

@@ -84,7 +84,7 @@ una tarea, usa su número.
 ### Commits
 
 [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/): `tipo(ámbito opcional):
-descripción`, en imperativo y corta, con la tarea al final.
+descripción`, en imperativo y corta, con la tarea al final si la hay.
 
 ```text
 feat(heatmap): ingerir los datos de Open-Meteo (T-17.1)
@@ -111,8 +111,8 @@ refactorización.
 
 - Una PR por issue, pequeña y solo con cambios de esa issue. Rellena la
   [plantilla](.github/pull_request_template.md).
-- El título sigue el formato de los commits, con la tarea al final. El job `pr-title` rechaza
-  cualquier otro.
+- El título sigue el formato de los commits, con la tarea al final si la hay. El job `pr-title`
+  rechaza los títulos que no siguen Conventional Commits.
 - Escribe `Closes #N` en la descripción para que la issue se cierre al fusionar la PR.
 - Antes de pedir revisión, ejecuta las comprobaciones de las partes que has cambiado
   ([desarrollo local](docs/development.md)) y actualiza la documentación afectada.

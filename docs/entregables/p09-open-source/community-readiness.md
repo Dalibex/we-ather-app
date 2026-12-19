@@ -1,6 +1,6 @@
 # Equipo C · Licencia, documentación y colaboración (WEather)
 
-@Dalibex y @Lewas88. Cambios en la rama `docs/p9-preparacion-comunidad`.
+@Dalibex y @Lewas88. Los cambios se hicieron en la rama `docs/p9-preparacion-comunidad`.
 
 El repositorio ya es público y tenía la base: licencia MIT, README, guía de contribución, código de
 conducta, política de seguridad y plantillas. Esa base estaba pensada para el equipo, no para alguien
@@ -136,13 +136,13 @@ corresponda.
 | # | Riesgo | Qué puede pasar | Mitigación |
 | --- | --- | --- | --- |
 | 1 | **El icono de Flaticon parece MIT** | Alguien lo reutiliza como si fuera MIT e incumple su licencia | Aclarar en `LICENSE` y en `docs/atribuciones.md` que queda fuera, y quitar de `docs/atribuciones.md` la frase de que WEather «no se publica»; comprobar si su licencia gratuita permite tenerlo en un repositorio público y, si no, sustituirlo |
-| 2 | **El arranque es largo** | JDK 25, Docker, Node.js 24, pnpm y una clave `JWT_SECRET`: si tarda más de 5 minutos, mucha gente se va antes de empezar (Tema 4). Además, el arranque rápido del README fallaba sin `JWT_SECRET` | El README ya incluye la clave en el arranque rápido. La *good first issue* 2 mide el tiempo y corrige la guía |
+| 2 | **El arranque es largo** | JDK 25, Docker, Node.js 24, pnpm y una clave `JWT_SECRET`: si tarda más de 5 minutos, mucha gente se va antes de empezar (Tema 4). Además, el arranque rápido del README fallaba sin `JWT_SECRET` | El arranque rápido del README copia `.env.example`, que ya incluye `JWT_SECRET`, y exporta sus variables antes de arrancar. La *good first issue* 2 mide el tiempo y corrige la guía |
 
 ## 8. Acciones pendientes
 
 | Acción | Momento | Quién |
 | --- | --- | --- |
-| Revisar y fusionar la rama `docs/p9-preparacion-comunidad`, después de la que pasa el ConOps y la Práctica 3-6 a Markdown: hay que actualizar los enlaces del README, que todavía apuntan a `docs/PDF Entregados/` | Antes de publicar | Equipo C, con revisión del equipo |
+| ~~Revisar y fusionar la rama `docs/p9-preparacion-comunidad`~~. Hecho: el ConOps y la Práctica 3-6 ya están en Markdown en `docs/entregables/` y el README los enlaza ahí | Antes de publicar | Equipo C, con revisión del equipo |
 | Resolver la licencia del icono de Flaticon | Antes de publicar | Equipo C |
 | Crear las tres *good first issue* | Primera publicación | Equipo C |
 | Traducir al español las descripciones de las labels de GitHub que siguen en inglés (`enhancement`, `good first issue`, `help wanted`...) y corregir la descripción del repositorio | Primera publicación | Equipo C |

@@ -81,8 +81,8 @@ Málaga. El proveedor, el `User-Agent` con el que se identifica el servidor y la
 
 Si la base de datos no tiene calles, o las que tiene son de hace más de siete días, al arrancar se
 descargan todas las de Málaga de Overpass, que es un servicio compartido y gratuito. En local basta
-con hacerlo una vez: para no repetir la descarga, pon `WEATHER_HEAT_SCHEDULE_URBAN=-` en la
-configuración de ejecución (como `JWT_SECRET`, no sirve en `.env`). Así se desactivan la carga al
+con hacerlo una vez: para no repetir la descarga, pon `WEATHER_HEAT_SCHEDULE_URBAN=-` en `.env`
+y expórtala como el resto, o ponla en la configuración de ejecución del IDE. Así se desactivan la carga al
 arrancar y la semanal. `POST /api/ingestion/urban` las carga a mano con el token de cualquier cuenta:
 regístrate con `POST /api/v1/usuarios` e inicia sesión con `POST /api/v1/sesiones`.
 
