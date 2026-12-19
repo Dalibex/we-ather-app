@@ -158,6 +158,7 @@ export default function App() {
         <PantallaMapa
           onIniciarSesion={() => abrirAcceso('login', 'mapa')}
           onCerrarSesion={token !== null ? cerrarSesion : undefined}
+          token={token}
         />
       ) : (
         <PantallaBienvenida

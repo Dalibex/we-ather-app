@@ -40,6 +40,11 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
+		<!-- Validación de entradas de la API REST. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
 
 		<!-- Cliente HTTP (RestClient.Builder) para Open-Meteo y Overpass.
 			En Spring Boot 4 su autoconfiguración ya no viene con el starter webmvc. -->
