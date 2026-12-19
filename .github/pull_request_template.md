@@ -1,6 +1,6 @@
 ## Qué cambia y por qué
 
-<!-- Escríbelo como texto normal, no dentro de un bloque de código, para que GitHub cierre la
+<!-- Deja "Closes #N" como texto normal, fuera de un bloque de código, para que GitHub cierre la
 issue al fusionar. -->
 
 Closes #

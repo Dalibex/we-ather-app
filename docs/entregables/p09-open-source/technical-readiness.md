@@ -7,7 +7,7 @@ Revisión sobre `main` (58231d9, 24/11/2026) y el historial de todas las ramas.
 ```
 we-ather-app/
 ├── backend/    Spring Boot 4.1 · Java 25 · Maven · PostgreSQL/PostGIS (Flyway V1–V5)
-│   └── es/uma/weather/{heatmap, ingestion, mapa, usuarios, shared}
+│   └── es/uma/weather/{heatmap, ia, ingestion, mapa, usuarios, shared}
 ├── frontend/   monorepo pnpm: apps/mobile (Expo/React Native) · apps/web (Vite/React)
 ├── docs/       desarrollo, fuentes de datos, privacidad, atribuciones y entregables/ (ConOps, prácticas, dailies)
 ├── .github/    CI (ci.yml, pr-title.yml), Dependabot, plantillas de issue/PR

@@ -46,13 +46,15 @@ el MoSCoW del ConOps y se planifica en los siguientes sprints.
 ## 🚧 Limitaciones
 
 El alcance de la versión 1.0 es lo que el MoSCoW del
-[ConOps](docs/entregables/p01-tropos-conops/conops.md#5-alcance-del-sistema) marca como *Must*, *Should* o *Could*. Lo que
-marca como *Won't* queda fuera de ella y se podrá plantear para versiones posteriores:
+[ConOps](docs/entregables/p01-tropos-conops/conops.md#5-alcance-del-sistema) marca como *Must*,
+*Should* o *Could*. Lo que marca como *Won't* queda fuera de ella y se podrá plantear para versiones
+posteriores:
 
 - **Solo Málaga.** El mapa, los datos y las rutas se limitan al municipio.
 - **Sin GPS.** El origen y el destino se escriben; la app no usa tu ubicación en tiempo real.
 - **Indicaciones en texto.** Las rutas y el mapa de calor no se pintan sobre el mapa: el mapa de
   calor es interno y solo lo usa el cálculo de rutas.
+- **Sin análisis del flujo peatonal.** La app no monitoriza ni analiza por dónde se mueve la gente.
 
 Además, la exposición al calor es una estimación hecha con datos abiertos y reportes de usuarios, no
 una medida en el lugar.
