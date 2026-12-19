@@ -47,7 +47,7 @@ class HeatAdviceSecurityTest {
     @WithMockUser
     void permiteLaPeticionAutenticada() throws Exception {
         when(service.advise(org.mockito.ArgumentMatchers.any()))
-                .thenReturn(new HeatAdviceResponse("Centro", "Busca sombra.", "deepseek-flash"));
+                .thenReturn(new HeatAdviceResponse("Centro", "Busca sombra.", "deepseek-chat"));
 
         mvc.perform(
                         post("/api/ai/heat-advice")

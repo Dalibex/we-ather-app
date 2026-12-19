@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 
 $apiUrl = if ($env:WEATHER_AI_API_URL) { $env:WEATHER_AI_API_URL.TrimEnd('/') } else { 'https://api.deepseek.com' }
 $apiKey = $env:WEATHER_AI_API_KEY
-$model = if ($env:WEATHER_AI_MODEL) { $env:WEATHER_AI_MODEL } else { 'deepseek-flash' }
+$model = if ($env:WEATHER_AI_MODEL) { $env:WEATHER_AI_MODEL } else { 'deepseek-chat' }
 
 if ([string]::IsNullOrWhiteSpace($apiKey)) {
     throw 'Falta WEATHER_AI_API_KEY en el entorno. Carga backend/.env antes de ejecutar el script.'
@@ -82,6 +82,7 @@ Pregunta: $($caso.question)
             model = $model
             temperature = 0.3
             max_tokens = 260
+            thinking = @{ type = 'disabled' }
             messages = @(
                 @{ role = 'system'; content = $version.contenido },
                 @{ role = 'user'; content = $contexto }

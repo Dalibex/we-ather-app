@@ -102,7 +102,7 @@ weather:
   ai:
     api-url: ${WEATHER_AI_API_URL:https://api.deepseek.com}
     api-key: ${WEATHER_AI_API_KEY:}
-    model: ${WEATHER_AI_MODEL:deepseek-flash}
+    model: ${WEATHER_AI_MODEL:deepseek-chat}
 
 jwt:
   secret: ${JWT_SECRET}

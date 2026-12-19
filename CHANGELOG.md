@@ -12,11 +12,13 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - Asistente IA de prevención del calor: endpoint protegido `POST /api/ai/heat-advice`, validación de
   mediciones, integración con proveedor OpenAI-compatible y acceso desde el mapa móvil para usuarios
   autenticados. Las mediciones se obtienen del mapa de calor del servidor; la app no inventa valores.
+  El modelo por defecto es `deepseek-chat` con el razonamiento desactivado, y el error por respuesta
+  vacía indica el `finish_reason` del proveedor.
 - Pruebas unitarias del servicio IA con proveedor HTTP simulado, pruebas del contrato y validación del
   controlador, y prueba móvil de envío del JWT y las mediciones.
-- Documentación de la Práctica 11 en `docs/entregables/p11-ia-integracion/`, con
-  prompts inicial y mejorado, entradas reproducibles, el script `comparar-prompts.ps1` y tabla de
-  comparación pendiente de completar con respuestas reales.
+- Documentación de la Práctica 11 en `docs/entregables/p11-ia-integracion/`, con prompts inicial
+  y mejorado, entradas reproducibles, el script `comparar-prompts.ps1` y la comparación de los dos
+  prompts con el proveedor real, con sus respuestas en JSON.
 - Variables de configuración JWT y DeepSeek añadidas a `backend/.env.example`; la clave IA es opcional
   para arrancar localmente y el endpoint informa HTTP 503 si no está configurada.
 
