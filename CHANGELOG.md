@@ -9,14 +9,30 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
+- Asistente IA de prevención del calor: endpoint protegido `POST /api/ai/heat-advice`, validación de
+  mediciones, integración con proveedor OpenAI-compatible y acceso desde el mapa móvil para usuarios
+  autenticados. Las mediciones se obtienen del mapa de calor del servidor; la app no inventa valores.
+  El modelo por defecto es `deepseek-chat` con el razonamiento desactivado, y el error por respuesta
+  vacía indica el `finish_reason` del proveedor.
+- Pruebas unitarias del servicio IA con proveedor HTTP simulado, pruebas del contrato y validación del
+  controlador, y prueba móvil de envío del JWT y las mediciones.
+- Documentación de la Práctica 11 en `docs/entregables/p11-ia-integracion/`, con prompts inicial
+  y mejorado, entradas reproducibles, el script `comparar-prompts.ps1` y la comparación de los dos
+  prompts con el proveedor real, con sus respuestas en JSON.
+- Variables de configuración JWT y DeepSeek añadidas a `backend/.env.example`; la clave IA es opcional
+  para arrancar localmente y el endpoint informa HTTP 503 si no está configurada.
+
 - Base del repositorio: README, guía de contribución, código de conducta, política de seguridad,
   instrucciones para agentes (`AGENTS.md`), plantillas de issue y pull request, y configuración
   común (`.gitignore`, `.gitattributes`, `.editorconfig`).
 - Integración continua: comprobación del título de las pull requests y jobs `lint`, `test`,
   `frontend` y `build`, que se saltan sus pasos mientras no exista su parte del proyecto.
 - Dependabot: una PR semanal con las actualizaciones de las GitHub Actions.
-- Documentación de la asignatura (ConOps, diagrama Tropos y Práctica 3-6) en `docs/`, enlazada desde
-  el README, la guía de contribución y `AGENTS.md`.
+- Entregables de la asignatura en `docs/entregables/`, una carpeta por práctica y un índice: ConOps
+  y diagrama Tropos (P1), gestión de las prácticas 3 a 6, plan Open Source (P9), ingeniería de
+  contexto (P10), integración de IA (P11) y dónde están las grabaciones de los dailies. El ConOps y
+  la Práctica 3-6 están en Markdown. Se enlazan desde el README, la guía de contribución y
+  `AGENTS.md`.
 - Guía de contribución con los roles, los eventos Scrum, los acuerdos del equipo, la relación entre
   ClickUp y GitHub y la estrategia de pruebas.
 - Esqueleto del proyecto: servidor Spring Boot con PostgreSQL, PostGIS y Flyway en `backend/`, app

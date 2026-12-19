@@ -33,8 +33,8 @@ usuario.
 
 | Parte | Carpeta | Estado |
 | --- | --- | --- |
-| Servidor | `backend/` | Spring Boot con PostgreSQL y PostGIS: health check, teselas del mapa base de Málaga con caché e ingesta de los datos del mapa de calor (Open-Meteo cada hora, OpenStreetMap semanal), generación horaria del mapa de calor interno por zona, lectura de ese mapa para el motor de rutas y registro e inicio de sesión de usuarios con autenticación por token JWT |
-| App móvil | `frontend/apps/mobile/` | Expo: bienvenida, registro con validaciones, inicio y cierre de sesión con el servidor y mapa base de Málaga, al que se llega sin cuenta; las teselas de OpenStreetMap las pide al servidor |
+| Servidor | `backend/` | Spring Boot con PostgreSQL y PostGIS: health check, teselas del mapa base de Málaga con caché e ingesta de los datos del mapa de calor (Open-Meteo cada hora, OpenStreetMap semanal), generación horaria del mapa de calor interno por zona, lectura de ese mapa para el motor de rutas, autenticación JWT y endpoint del asistente IA de prevención del calor |
+| App móvil | `frontend/apps/mobile/` | Expo: bienvenida, registro con validaciones, inicio y cierre de sesión, mapa base de Málaga y asistente IA para consultar recomendaciones preventivas según las mediciones de una zona; el mapa base también se puede consultar sin cuenta |
 | Panel de administración | `frontend/apps/web/` | Esqueleto: Vite y React con una pantalla inicial |
 
 Las historias de usuario ya planificadas están en las
@@ -46,7 +46,7 @@ el MoSCoW del ConOps y se planifica en los siguientes sprints.
 ## 🚧 Limitaciones
 
 El alcance de la versión 1.0 es lo que el MoSCoW del
-[ConOps](docs/PDF%20Entregados/DocumentoConOps.pdf) marca como *Must*, *Should* o *Could*. Lo que
+[ConOps](docs/entregables/p01-tropos-conops/conops.md#5-alcance-del-sistema) marca como *Must*, *Should* o *Could*. Lo que
 marca como *Won't* queda fuera de ella y se podrá plantear para versiones posteriores:
 
 - **Solo Málaga.** El mapa, los datos y las rutas se limitan al municipio.
@@ -63,24 +63,28 @@ Necesitas JDK 25, Docker, Node.js 24 y pnpm. Los pasos completos están en
 [docs/development.md](docs/development.md); en resumen:
 
 ```bash
-# Servidor. JWT_SECRET es una clave Base64 de al menos 32 bytes (openssl rand -base64 32)
-cd backend && cp .env.example .env && JWT_SECRET=<clave> ./mvnw spring-boot:run
+# Servidor. Copia .env.example y rellena JWT_SECRET con una clave Base64 de al menos 32 bytes
+# (openssl rand -base64 32). Spring Boot no lee .env: exporta sus variables antes de arrancar.
+cd backend && cp .env.example .env
+set -a && . ./.env && set +a && ./mvnw spring-boot:run
 
 # Clientes, en otra terminal desde la raíz
 cd frontend && pnpm install && pnpm dev:web
 ```
 
-En PowerShell, define antes la clave con `$env:JWT_SECRET = "<clave>"` o ponla en la configuración
-de ejecución del IDE. No va en `.env`, que solo lee Docker Compose para PostgreSQL.
+En PowerShell, la guía de desarrollo explica cómo exportar las variables de `.env` antes de
+arrancar el servidor. El asistente IA necesita además `WEATHER_AI_API_KEY`; sin ella, el servidor
+arranca igual y solo ese endpoint responde HTTP 503.
 
 ## 📚 Documentación
 
 ### 🧠 Entender el proyecto
 
-- [ConOps](docs/PDF%20Entregados/DocumentoConOps.pdf): propósito, actores, objetivos y alcance
+- [ConOps](docs/entregables/p01-tropos-conops/conops.md): propósito, actores, objetivos y alcance
   (MoSCoW).
-- [Diagrama Tropos](docs/ESQUEMA_TROPOS.png): dependencias entre actores y objetivos.
-- [Práctica 3-6: Gestión](docs/PDF%20Entregados/Pr%C3%A1ctica%203-6%20Gesti%C3%B3n.pdf):
+- [Diagrama Tropos](docs/entregables/p01-tropos-conops/diagrama-tropos.png): dependencias entre
+  actores y objetivos.
+- [Práctica 3-6: Gestión](docs/entregables/p03-06-gestion/gestion-practicas-3-6.md):
   priorización, planificación del Sprint 1, métricas y proceso Scrum.
 - [Fuentes de datos](docs/fuentes-datos.md): de dónde salen los datos del mapa de calor.
 
@@ -97,7 +101,11 @@ de ejecución del IDE. No va en `.env`, que solo lee Docker Compose para Postgre
 
 ### 👥 Equipo
 
-- [Grabaciones de los Scrum Meetings](docs/dailys/README.md): dónde están y cómo pedir acceso.
+- [Entregables de la asignatura](docs/entregables/README.md): los entregables de las prácticas,
+  entre ellos el plan Open Source (P9), la ingeniería de contexto (P10) y la integración de IA
+  (P11).
+- [Grabaciones de los Scrum Meetings](docs/entregables/dailies/README.md): dónde están y cómo pedir
+  acceso.
 
 ## 🤝 Contribuir
 
