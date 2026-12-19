@@ -28,7 +28,6 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
   prompts con el proveedor real, con sus respuestas en JSON.
 - Variables de configuración JWT y DeepSeek añadidas a `backend/.env.example`; la clave IA es opcional
   para arrancar localmente y el endpoint informa HTTP 503 si no está configurada.
-
 - Base del repositorio: README, guía de contribución, código de conducta, política de seguridad,
   instrucciones para agentes (`AGENTS.md`), plantillas de issue y pull request, y configuración
   común (`.gitignore`, `.gitattributes`, `.editorconfig`).
@@ -124,3 +123,12 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
   reportes, servicios externos (OpenStreetMap no recibe la IP del usuario, porque el servidor sirve
   las teselas), plazos de conservación y bloqueo, derechos y edad mínima.
 - Atribuciones de los recursos de terceros en `docs/atribuciones.md`.
+
+### Cambiado
+
+- Preparación para contribuciones de fuera del equipo (P9). La guía de contribución separa lo que
+  vale para cualquier persona (informar de un error, proponer una funcionalidad y enviar un cambio
+  desde un fork) del flujo del equipo. Las plantillas de issue pasan a formulario y se añade la de
+  propuestas. La plantilla de pull request incluye las comprobaciones de los clientes. El código de
+  conducta nombra a tres responsables para las denuncias. El README recoge las limitaciones de la
+  versión 1.0, el arranque con las variables de `.env` y por dónde empezar a contribuir.

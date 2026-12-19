@@ -26,11 +26,11 @@ comandos son los que ejecuta la integración continua (`.github/workflows/ci.yml
 
 ```bash
 cd backend
-cp .env.example .env   # y cambia la contraseña; .env nunca se versiona
-./mvnw spring-boot:run
+cp .env.example .env   # rellena JWT_SECRET y cambia la contraseña; .env nunca se versiona
 ```
 
-Al arrancar, Spring Boot levanta el contenedor de PostgreSQL definido en `docker-compose.yaml` con
+Después, exporta las variables de `.env` y arranca el servidor como se explica más abajo. Al
+arrancar, Spring Boot levanta el contenedor de PostgreSQL definido en `docker-compose.yaml` con
 los valores de `.env` y aplica las migraciones de `src/main/resources/db/migration`. El estado del
 servidor está en <http://localhost:8080/actuator/health>. Son públicos el health check, las teselas
 del mapa (`/api/v1/teselas/{z}/{x}/{y}.png`), el registro (`POST /api/v1/usuarios`) y el inicio de
@@ -64,15 +64,12 @@ set +a
 ./mvnw spring-boot:run
 ```
 
-`WEATHER_AI_API_URL` y `WEATHER_AI_MODEL` tienen valores predeterminados. Si
-`WEATHER_AI_API_KEY` está vacía, el servidor puede arrancar, pero `POST /api/ai/heat-advice`
-responde HTTP 503 hasta configurar una clave válida. La clave del proveedor solo se usa en el
-backend y nunca debe ponerse en `frontend/apps/mobile/.env`.
-
-El asistente IA también se configura fuera del código mediante `WEATHER_AI_API_URL`,
-`WEATHER_AI_API_KEY` y `WEATHER_AI_MODEL`. En concreto, `WEATHER_AI_API_KEY` no debe copiarse en
-`.env.example` con un valor real ni aparecer en el navegador. La integración y su esquema de
-mensajes están descritos en [P11: integración real de IA](entregables/p11-ia-integracion/README.md).
+El asistente IA se configura con `WEATHER_AI_API_URL`, `WEATHER_AI_API_KEY` y `WEATHER_AI_MODEL`.
+La URL y el modelo tienen valores predeterminados. Si `WEATHER_AI_API_KEY` está vacía, el servidor
+arranca, pero `POST /api/ai/heat-advice` responde HTTP 503 hasta configurar una clave válida. La
+clave solo se usa en el backend: nunca va en `.env.example` con un valor real, en
+`frontend/apps/mobile/.env` ni en el navegador. La integración y su esquema de mensajes están
+descritos en [P11: integración real de IA](entregables/p11-ia-integracion/README.md).
 
 Las teselas se descargan de OpenStreetMap la primera vez y se guardan en `backend/.cache/teselas`
 (no se versiona; se cambia con la variable `WEATHER_TESELAS_CACHE`). Solo se sirven las que cubren
@@ -81,8 +78,8 @@ Málaga. El proveedor, el `User-Agent` con el que se identifica el servidor y la
 
 Si la base de datos no tiene calles, o las que tiene son de hace más de siete días, al arrancar se
 descargan todas las de Málaga de Overpass, que es un servicio compartido y gratuito. En local basta
-con hacerlo una vez: para no repetir la descarga, pon `WEATHER_HEAT_SCHEDULE_URBAN=-` en la
-configuración de ejecución (como `JWT_SECRET`, no sirve en `.env`). Así se desactivan la carga al
+con hacerlo una vez: para no repetir la descarga, pon `WEATHER_HEAT_SCHEDULE_URBAN=-` en `.env`
+y expórtala como el resto, o ponla en la configuración de ejecución del IDE. Así se desactivan la carga al
 arrancar y la semanal. `POST /api/ingestion/urban` las carga a mano con el token de cualquier cuenta:
 regístrate con `POST /api/v1/usuarios` e inicia sesión con `POST /api/v1/sesiones`.
 
