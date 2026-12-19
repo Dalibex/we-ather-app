@@ -5,5 +5,19 @@ allowBuilds:
   '@parcel/watcher': false
 minimumReleaseAgeExclude:
   - expo-file-system@58.0.14
+# Fuerzan versiones sin vulnerabilidades conocidas en dependencias transitivas de las
+# herramientas de desarrollo (Metro, Expo CLI, Jest y ESLint) mientras no las suban ellas.
+# ws: GHSA de denegación de servicio por respuestas pong sin límite (arreglo en 7.5.14 y 8.23.0).
+# glob y minimatch: sin arreglo en las versiones mayores que piden sus padres, así que se suben
+# a la primera mayor arreglada (glob 14.0.6, minimatch 11.0.8). El aviso de glob que acaba en 14.0.5
+# afecta también a glob 7, que solo pedía test-exclude 6 (de babel-plugin-istanbul 6, en el preset de
+# Jest de React Native): test-exclude 7 tiene la misma API y usa glob 14. Quitar cuando los padres
+# pidan versiones arregladas.
+overrides:
+  ws@>=7.0.0 <7.5.14: ^7.5.14
+  ws@>=8.0.0 <8.23.0: ^8.23.0
+  glob@>=9.0.0 <14.0.6: ^14.0.6
+  minimatch@>=7.0.0 <11.0.8: ^11.0.8
+  test-exclude@<7.0.0: ^7.0.2
 patchedDependencies:
   react-native-maps@1.29.11: patches/react-native-maps@1.29.11.patch
