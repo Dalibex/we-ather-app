@@ -7,6 +7,13 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+### Seguridad
+
+- Overrides de pnpm en `frontend/pnpm-workspace.yaml` que suben dependencias transitivas de las
+  herramientas de desarrollo a versiones sin vulnerabilidades conocidas: `ws` a partir de 7.5.14 y
+  8.23.0, `glob` a partir de 14.0.6, `minimatch` a partir de 11.0.8 y `test-exclude` 7, que deja de
+  usar glob 7. Cierran las 7 alertas de Dependabot abiertas.
+
 ### Añadido
 
 - Asistente IA de prevención del calor: endpoint protegido `POST /api/ai/heat-advice`, validación de
