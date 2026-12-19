@@ -38,7 +38,7 @@ public class HeatAdviceService {
             RestClient.Builder builder,
             @Value("${weather.ai.api-url:https://api.deepseek.com}") String apiUrl,
             @Value("${weather.ai.api-key:}") String apiKey,
-            @Value("${weather.ai.model:deepseek-flash}") String model) {
+            @Value("${weather.ai.model:deepseek-chat}") String model) {
         this.restClient = builder.baseUrl(apiUrl).build();
         this.apiKey = apiKey;
         this.model = model;
@@ -74,6 +74,10 @@ public class HeatAdviceService {
                         0.3,
                         "max_tokens",
                         260,
+                        // Sin razonamiento: si el modelo piensa, gasta los tokens antes de
+                        // responder y el contenido llega vacío.
+                        "thinking",
+                        Map.of("type", "disabled"),
                         "messages",
                         List.of(
                                 Map.of("role", "system", "content", SYSTEM_PROMPT),
@@ -92,13 +96,20 @@ public class HeatAdviceService {
             if (response == null
                     || !(response.get("choices") instanceof List<?> choices)
                     || choices.isEmpty()
-                    || !(choices.get(0) instanceof Map<?, ?> choice)
-                    || !(choice.get("message") instanceof Map<?, ?> message)
-                    || !(message.get("content") instanceof String content)
-                    || content.isBlank()) {
+                    || !(choices.get(0) instanceof Map<?, ?> choice)) {
                 throw new ResponseStatusException(
                         HttpStatus.BAD_GATEWAY,
                         "La API de IA devolvió una respuesta vacía o inesperada");
+            }
+            if (!(choice.get("message") instanceof Map<?, ?> message)
+                    || !(message.get("content") instanceof String content)
+                    || content.isBlank()) {
+                // finish_reason dice por qué no hay texto; "length" es el límite de tokens.
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_GATEWAY,
+                        "La API de IA devolvió una respuesta vacía (finish_reason: "
+                                + choice.get("finish_reason")
+                                + ")");
             }
             return new HeatAdviceResponse(request.zoneName(), content.trim(), model);
         } catch (RestClientException exception) {

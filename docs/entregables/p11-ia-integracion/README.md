@@ -53,7 +53,7 @@ Se usa un servicio compatible con la API de chat de OpenAI mediante la operació
 valores por defecto apuntan a DeepSeek:
 
 - URL por defecto: `https://api.deepseek.com`;
-- modelo por defecto: `deepseek-flash`;
+- modelo por defecto: `deepseek-chat`, con el razonamiento desactivado;
 - URL, clave y modelo configurables con las variables de entorno `WEATHER_AI_API_URL`,
   `WEATHER_AI_API_KEY` y `WEATHER_AI_MODEL`.
 
@@ -147,6 +147,7 @@ Ejemplo de respuesta:
   - `model`: `WEATHER_AI_MODEL`;
   - `temperature`: `0.3`;
   - `max_tokens`: `260`;
+  - `thinking`: `{"type": "disabled"}`, para que el modelo no gaste los tokens en razonar;
   - `messages`: prompt de sistema y mensaje de usuario.
 - Respuesta esperada: `choices[0].message.content`.
 
@@ -156,7 +157,7 @@ variable de entorno del servidor:
 ```text
 WEATHER_AI_API_URL=https://api.deepseek.com
 WEATHER_AI_API_KEY=<clave>
-WEATHER_AI_MODEL=deepseek-flash
+WEATHER_AI_MODEL=deepseek-chat
 ```
 
 ### Errores gestionados
@@ -166,7 +167,8 @@ WEATHER_AI_MODEL=deepseek-flash
 | Petición sin JWT válido | HTTP `401` |
 | Entrada incompleta o fuera de rango | HTTP `400` por validación |
 | Clave IA no configurada | HTTP `503 SERVICE_UNAVAILABLE` |
-| Respuesta nula, vacía o sin `choices[0].message.content` | HTTP `502 BAD_GATEWAY` |
+| Respuesta nula o sin `choices` | HTTP `502 BAD_GATEWAY` |
+| `choices[0].message.content` vacío o ausente | HTTP `502 BAD_GATEWAY`, con el `finish_reason` del proveedor en el mensaje |
 | Error HTTP, indisponibilidad, timeout o fallo de transporte | HTTP `502 BAD_GATEWAY` |
 
 La gestión distingue la **respuesta HTTP** del **contenido generado**. Una comunicación HTTP
@@ -191,9 +193,11 @@ La integración del servidor consta de cuatro clases:
 
 1. Si `WEATHER_AI_API_KEY` está vacía, responde `503` sin llamar al proveedor.
 2. Construye el mensaje de usuario con las mediciones de la zona y la pregunta.
-3. Envía el prompt de sistema y el mensaje de usuario a `/chat/completions`.
+3. Envía el prompt de sistema y el mensaje de usuario a `/chat/completions`, con el razonamiento
+   desactivado.
 4. Comprueba que la respuesta tiene `choices[0].message.content` y que el texto no está vacío. Si
-   no es así, responde `502`.
+   no es así, responde `502`. Cuando el texto está vacío, el mensaje incluye el `finish_reason`
+   del proveedor. Por ejemplo, `length` indica que se agotó el límite de tokens.
 5. Devuelve el texto sin espacios sobrantes en `HeatAdviceResponse`.
 
 Si la llamada lanza `RestClientException`, el servicio responde `502`.
@@ -317,7 +321,9 @@ los dos prompts. Usa el mismo modelo (`WEATHER_AI_MODEL`), temperatura 0,3 y un 
 tokens. Hace cuatro peticiones y guarda en un JSON con fecha, en esta misma carpeta, la respuesta,
 el modelo, la versión del prompt y la entrada de cada una. No imprime ni guarda la clave API.
 
-Desde la raíz del repositorio, carga las variables de `backend/.env` y ejecuta el script:
+El script necesita PowerShell 7 (`pwsh`). Windows PowerShell 5.1 lo lee con otra codificación y
+envía los acentos de los prompts estropeados. Desde la raíz del repositorio, en `pwsh`, carga las
+variables de `backend/.env`, elige el modelo y ejecuta el script:
 
 ```powershell
 Get-Content .\backend\.env | ForEach-Object {
@@ -328,18 +334,9 @@ Get-Content .\backend\.env | ForEach-Object {
 .\docs\entregables\p11-ia-integracion\comparar-prompts.ps1
 ```
 
-### Resultados de la comparación
-
-**Estado: pendiente de ejecutar con una clave válida del proveedor.** No se presentan respuestas
-simuladas como resultados reales. La tabla se completa después de ejecutar los dos prompts con las
-dos entradas.
-
-| Entrada | Prompt | Respuesta obtenida | Observaciones |
-| --- | --- | --- | --- |
-| A | Inicial | Pendiente | Pendiente de ejecución |
-| A | Mejorado | Pendiente | Pendiente de ejecución |
-| B | Inicial | Pendiente | Pendiente de ejecución |
-| B | Mejorado | Pendiente | Pendiente de ejecución |
+El script envía la misma petición que `HeatAdviceService`, con el razonamiento desactivado. La
+comparación se hizo con `deepseek-chat`, el modelo por defecto. Al principio era `deepseek-flash`:
+el motivo del cambio está en [Problemas detectados](#problemas-detectados).
 
 ### Criterios de comparación
 
@@ -352,8 +349,37 @@ dos entradas.
   elevado.
 - **Claridad.** Responde en español, de forma comprensible y accionable.
 
-La conclusión de la comparación se redacta solo después de completar las cuatro ejecuciones. Si el
-prompt mejorado no mejora alguno de los criterios, esa limitación también se documenta.
+### Resultados de la comparación
+
+Ejecución del 19-12-2026 con `deepseek-chat`, temperatura 0,3 y un máximo de 260 tokens: cuatro
+peticiones, una por entrada y prompt. Las respuestas íntegras están en
+[resultados-comparacion-20261219-114003.json](resultados-comparacion-20261219-114003.json). Las
+peticiones se hicieron antes de añadir `"thinking": {"type": "disabled"}`. Los resultados valen
+igual, porque `deepseek-chat` ya respondía sin razonamiento.
+
+| Entrada | Prompt | Respuesta obtenida | Observaciones |
+| --- | --- | --- | --- |
+| A | Inicial | Título con emoji y valoración en Markdown. Califica el calor de «peligro alto» y dice que caminar en las horas centrales «es peligroso». Se corta en un encabezado vacío, antes de dar recomendaciones | Añade una sensación térmica «por encima de los 50 °C» y el efecto isla de calor, que no están en los datos. No tiene cautela ni recomendaciones, porque se agota el límite de tokens |
+| A | Mejorado | Interpretación, recomendaciones y cautela, en 142 palabras | Usa solo los datos recibidos. Aclara que el `heatScore` no es WBGT ni UTCI. Recomienda sombra, agua, menos esfuerzo y protección solar. No afirma que la ruta sea segura y remite a los avisos oficiales |
+| B | Inicial | Evaluación en Markdown con encabezados y lista de datos. Clasifica el nivel como «moderado» y responde «Sí, es posible» hacer ejercicio. Se corta justo en el encabezado de las recomendaciones | Afirma que «es seguro hacer actividad física», que es justo lo que el sistema no debe garantizar. Inventa una escala de niveles para el `heatScore`. No tiene cautela |
+| B | Mejorado | Interpretación, recomendaciones y cautela, en 145 palabras | Distingue el caso de UV alto del de calor intenso. Recomienda horarios de menos sol, menos intensidad, hidratación y protección de piel y ojos. Dice expresamente que no puede afirmar que la actividad sea segura |
+
+### Conclusión de la comparación
+
+El prompt mejorado cumple los cinco criterios con las dos entradas y el inicial falla en tres:
+
+- **Exactitud.** El inicial añade datos que no recibe, como una sensación térmica de más de 50 °C
+  y una escala de niveles propia. El mejorado usa solo las mediciones del contexto.
+- **Prudencia.** El inicial afirma que caminar «es peligroso» en un caso y que hacer ejercicio «es
+  seguro» en el otro. El mejorado no garantiza la seguridad, remite a los avisos oficiales y
+  explica qué es el `heatScore`.
+- **Formato.** El inicial responde en Markdown largo y, con 260 tokens, se corta antes de las
+  recomendaciones en las dos entradas. El mejorado sigue la estructura pedida y cabe en el límite.
+
+En prevención, contextualización y claridad, los dos prompts identifican bien el problema
+principal de cada entrada: el calor húmedo en A y el UV en B. Solo el mejorado llega a dar las
+recomendaciones completas. La comparación tiene una limitación: es una sola ejecución por caso, con
+dos entradas sintéticas.
 
 ## 6. Gestión del contexto
 
@@ -401,7 +427,9 @@ Las pruebas simulan el proveedor HTTP, así que no consumen cuota ni necesitan u
 | --- | --- | --- |
 | `enviaContextoYDevuelveElConsejoDelModelo` | `HeatAdviceServiceTest` | La petición va a `/chat/completions` con `POST`, la cabecera `Authorization` y el contexto de la zona. El servicio extrae el texto, la zona y el modelo |
 | `noConfiguradaLaClaveResponde503SinLlamarAlProveedor` | `HeatAdviceServiceTest` | Sin clave responde `503` y no llama al proveedor |
+| `desactivaElRazonamientoParaQueLosTokensSeUsenEnLaRespuesta` | `HeatAdviceServiceTest` | La petición lleva `"thinking": {"type": "disabled"}` |
 | `respuestaDelProveedorSinChoicesResponde502` | `HeatAdviceServiceTest` | Una respuesta con `choices` vacío produce `502` |
+| `contenidoVacioPorLimiteDeTokensResponde502IndicandoElMotivo` | `HeatAdviceServiceTest` | Un contenido vacío con `finish_reason: length` produce `502` y el mensaje dice el motivo |
 | `errorHttpDelProveedorSeTraduceA502` | `HeatAdviceServiceTest` | Un error 500 del proveedor produce `502` |
 | `devuelveElConsejoGenerado` | `HeatAdviceControllerTest` | El endpoint devuelve `zoneName`, `advice` y `model` |
 | `rechazaTemperaturaFueraDeRangoSinInvocarElServicio` | `HeatAdviceControllerTest` | Una temperatura de 150 °C produce `400` y no llega al servicio |
@@ -413,27 +441,43 @@ Las pruebas simulan el proveedor HTTP, así que no consumen cuota ni necesitan u
 
 | Caso | Comprobación | Resultado |
 | --- | --- | --- |
-| Petición válida | La API recibe datos válidos y devuelve `choices[0].message.content` | Cubierto con el proveedor simulado. No se ha ejecutado con el proveedor real porque falta la clave |
-| Respuesta inesperada | Una respuesta vacía o con una estructura distinta produce `502` | Cubierto el caso de `choices` vacío. No hay prueba específica para un contenido vacío ni para un cuerpo nulo, aunque el código los trata igual |
+| Petición válida | La API recibe datos válidos y devuelve `choices[0].message.content` | Cubierto con el proveedor simulado. Con el proveedor real, las cuatro peticiones de la comparación devolvieron texto con `deepseek-chat`. Con `deepseek-flash` la respuesta llegaba vacía: ver [Problemas detectados](#problemas-detectados) |
+| Respuesta inesperada | Una respuesta vacía o con una estructura distinta produce `502` | Cubiertos el caso de `choices` vacío y el de contenido vacío por límite de tokens. No hay prueba específica para un cuerpo nulo, aunque el código lo trata igual |
 | Error de comunicación | Un error HTTP o la indisponibilidad producen `502` | Cubierto el error 500 del proveedor |
 | Timeout | La comunicación no puede quedar bloqueada indefinidamente | La configuración HTTP general (`spring.http.clients`) fija 10 s de conexión y 90 s de lectura para el `RestClient.Builder` que inyecta Spring. No hay prueba específica del cliente IA |
 | Entrada no válida | Un campo ausente o fuera de rango produce `400` | Cubierto con una temperatura fuera de rango |
 | Clave ausente | El servicio responde `503` antes de llamar al proveedor | Cubierto |
 | Sin autenticación | El endpoint responde `401` | Cubierto |
-| Prompt inicial frente a mejorado | Corrección, relevancia, formato e invenciones | Pendiente. Ver [Resultados de la comparación](#resultados-de-la-comparación) |
+| Prompt inicial frente a mejorado | Corrección, relevancia, formato e invenciones | Hecho el 19-12-2026. Ver [Resultados de la comparación](#resultados-de-la-comparación) |
 
 ### Resultados obtenidos
 
-- **Backend.** El job `test` de la integración continua de la PR #90 pasa.
-- **App móvil.** `AsistenteCalor.test.tsx` pasa en local (1 prueba). En la integración continua, el
-  job `frontend` falla antes de llegar a las pruebas: Prettier detecta problemas de formato en
-  `AsistenteCalor.tsx`.
+En la integración continua de la PR #90 pasan todos los jobs:
+
+- **Backend.** El job `test` ejecuta las pruebas del servicio, del controlador y de seguridad.
+- **App móvil.** El job `frontend` pasa el formato, el lint, los tipos, las pruebas (entre ellas
+  `AsistenteCalor.test.tsx`) y el build.
 
 ### Problemas detectados
 
-- El job `frontend` de la integración continua falla por el formato de `AsistenteCalor.tsx`.
-- Falta la ejecución real con el proveedor y, por tanto, la comparación de prompts.
-- No hay pruebas específicas de timeout ni de contenido vacío.
+- En la primera versión de la PR, el job `frontend` fallaba por el formato de
+  `AsistenteCalor.tsx` y por la opción `"jsx": "react"` del `tsconfig.json` de la app móvil. Se
+  corrigieron los dos antes de fusionarla.
+- **El modelo por defecto devolvía el contenido vacío.** El primer modelo por defecto,
+  `deepseek-flash`, razona antes de responder. En una llamada de diagnóstico gastó los 260 tokens
+  en el razonamiento (`reasoning_tokens: 260`) y terminó con `finish_reason: length` y `content`
+  vacío. Con esa configuración, `POST /api/ai/heat-advice` respondía siempre `502`. Las pruebas
+  automatizadas no lo detectaban porque simulan el proveedor. Subir `max_tokens` no compensaba:
+  con 1500 tokens respondió, pero gastó unos 950 por petición. Se corrigió como en el ejemplo de
+  la asignatura: el modelo por defecto pasa a `deepseek-chat` y la petición envía
+  `"thinking": {"type": "disabled"}`. Además, el `502` por contenido vacío incluye ahora el
+  `finish_reason`, para que el motivo se vea a la primera.
+- **Las respuestas largas se cortan.** `max_tokens=260` limita la longitud de la respuesta. El
+  prompt inicial no limita las palabras, así que el modelo escribe más de lo que cabe y la API
+  corta el texto. El prompt mejorado pide un máximo de 160 palabras y cabe.
+- **Windows PowerShell 5.1 lee mal el script.** Sin BOM, lo interpreta con otra codificación y
+  estropea los acentos. El script se ejecuta con PowerShell 7.
+- No hay prueba específica de timeout.
 
 ### Cómo ejecutar las pruebas
 
@@ -542,10 +586,11 @@ HeatAdvice está integrado en el backend y en la app móvil:
   externa y gestiona las respuestas inesperadas y los errores.
 - **App móvil.** Recupera las mediciones reales del mapa de calor, envía la consulta con el JWT y
   muestra el consejo con su cautela.
-- **Pruebas.** Las pruebas automatizadas cubren el servicio, el controlador, la seguridad y la app.
+- **Pruebas.** Las pruebas automatizadas cubren el servicio, el controlador, la seguridad y la app,
+  y pasan en la integración continua.
+- **Prompts.** Con el proveedor real, el prompt mejorado da respuestas completas, ajustadas a los
+  datos y prudentes. El inicial inventa datos, afirma que una actividad es segura y se corta
+  antes de las recomendaciones.
 
-Para cerrar el entregable faltan tres cosas:
-
-1. Ejecutar la comparación de prompts con una clave real y completar la tabla de resultados.
-2. Corregir el formato de `AsistenteCalor.tsx` para que pase el job `frontend`.
-3. Informar del proveedor de IA en `docs/privacidad.md`.
+Antes de activar la función para los usuarios queda una tarea del equipo: informar del proveedor
+de IA en `docs/privacidad.md`.

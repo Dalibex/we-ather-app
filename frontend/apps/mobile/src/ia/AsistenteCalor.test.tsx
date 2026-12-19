@@ -29,7 +29,7 @@ describe('AsistenteCalor', () => {
         json: async () => ({
           zoneName: 'Centro',
           advice: 'Busca sombra y bebe agua.',
-          model: 'deepseek-flash',
+          model: 'deepseek-chat',
         }),
       } as Response);
 

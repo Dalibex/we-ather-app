@@ -1,0 +1,90 @@
+[
+  {
+    "executedAt": "2026-12-19T11:39:57.8551756+01:00",
+    "inputId": "A-calor-intenso-humedad-alta",
+    "promptVersion": "inicial",
+    "model": "deepseek-chat",
+    "temperature": 0.3,
+    "maxTokens": 260,
+    "input": {
+      "id": "A-calor-intenso-humedad-alta",
+      "zoneName": "Centro de Málaga",
+      "latitude": 36.7213,
+      "longitude": -4.4214,
+      "temperatureC": 38.0,
+      "relativeHumidityPct": 65.0,
+      "windSpeedKmh": 4.0,
+      "radiationWm2": 900.0,
+      "uvIndex": 9.0,
+      "heatScore": 92.0,
+      "question": "¿Qué precauciones debería tomar si camino por esta zona?"
+    },
+    "answer": "# 🥵 Nivel de calor EXTREMO en el Centro de Málaga\n\n## Valoración de la situación\n\nLos datos indican una situación de **peligro alto por calor** (heatScore 92/100):\n\n- **Temperatura de 38 °C** con una **humedad relativa del 65 %** → esto eleva la temperatura aparente (sensación térmica) por encima de los **50 °C**. El cuerpo no puede enfriarse bien mediante el sudor porque el aire ya está muy húmedo.\n- **Viento muy débil (4 km/h)**: apenas hay ventilación que alivie el calor.\n- **Radiación solar de 900 W/m² e índice UV 9 (muy alto)**: riesgo importante de quemadura solar y golpe de calor.\n- El asfalto y las fachadas del centro urbano acumulan y reemiten calor (isla de calor urbana), empeorando la sensación.\n\n⚠️ **Con estos valores, caminar por la zona en las horas centrales del día es peligroso, especialmente para personas mayores, niños, embarazadas y quienes tienen enfermedades crónicas.**\n\n##"
+  },
+  {
+    "executedAt": "2026-12-19T11:39:59.4671362+01:00",
+    "inputId": "A-calor-intenso-humedad-alta",
+    "promptVersion": "mejorado",
+    "model": "deepseek-chat",
+    "temperature": 0.3,
+    "maxTokens": 260,
+    "input": {
+      "id": "A-calor-intenso-humedad-alta",
+      "zoneName": "Centro de Málaga",
+      "latitude": 36.7213,
+      "longitude": -4.4214,
+      "temperatureC": 38.0,
+      "relativeHumidityPct": 65.0,
+      "windSpeedKmh": 4.0,
+      "radiationWm2": 900.0,
+      "uvIndex": 9.0,
+      "heatScore": 92.0,
+      "question": "¿Qué precauciones debería tomar si camino por esta zona?"
+    },
+    "answer": "**Interpretación:** En el Centro de Málaga hay 38 °C con 65 % de humedad, viento flojo (4 km/h), radiación solar alta (900 W/m²) e índice UV 9. El heatScore de 92/100 indica exposición térmica muy elevada según este índice heurístico, que no es un índice médico oficial (no es WBGT ni UTCI) y no permite diagnosticar riesgos individuales.\n\n**Recomendaciones prácticas:** Si puedes, evita caminar en las horas centrales del día y busca sombra o interiores. Lleva agua y bebe con frecuencia, ropa ligera y transpirable, gorra y protección solar. Reduce el ritmo, haz paradas frecuentes y evita esfuerzos intensos. Presta atención a mareo, náuseas, dolor de cabeza o piel caliente: si aparecen, busca un lugar fresco y ayuda.\n\n**Cautela:** No puedo afirmar que la ruta sea segura; consulta los avisos oficiales de calor y adapta las precauciones a tu estado de salud."
+  },
+  {
+    "executedAt": "2026-12-19T11:40:02.4774592+01:00",
+    "inputId": "B-temperatura-moderada-UV-alto",
+    "promptVersion": "inicial",
+    "model": "deepseek-chat",
+    "temperature": 0.3,
+    "maxTokens": 260,
+    "input": {
+      "id": "B-temperatura-moderada-UV-alto",
+      "zoneName": "Teatinos",
+      "latitude": 36.716,
+      "longitude": -4.472,
+      "temperatureC": 29.0,
+      "relativeHumidityPct": 40.0,
+      "windSpeedKmh": 10.0,
+      "radiationWm2": 850.0,
+      "uvIndex": 8.0,
+      "heatScore": 58.0,
+      "question": "¿Puedo hacer ejercicio al aire libre y qué debería tener en cuenta?"
+    },
+    "answer": "# Evaluación del calor en Teatinos\n\n## Nivel de calor: **Moderado (58/100)**\n\nLos datos de tu zona indican:\n\n- **Temperatura:** 29 °C — calor notable, aunque no extremo\n- **Humedad relativa:** 40 % — baja, lo que favorece la evaporación del sudor y hace el calor más tolerable\n- **Viento:** 10 km/h — ligero, aporta algo de ventilación pero no refresca de forma significativa\n- **Radiación solar:** 850 W/m² — **muy alta**, con sol intenso\n- **Índice UV:** 8 — **muy alto**, requiere protección solar estricta\n\nEl índice de calor (58/100) sitúa la situación en un nivel **moderado**: es seguro hacer actividad física, pero conviene tomar precauciones, especialmente por la combinación de radiación solar intensa y UV muy alto.\n\n## ¿Puedo hacer ejercicio al aire libre?\n\n**Sí, es posible**, pero con ajustes. No es una situación de riesgo severo, aunque el sol intenso y el UV 8 son los factores más preocupantes.\n\n### Recomendaciones"
+  },
+  {
+    "executedAt": "2026-12-19T11:40:03.9960797+01:00",
+    "inputId": "B-temperatura-moderada-UV-alto",
+    "promptVersion": "mejorado",
+    "model": "deepseek-chat",
+    "temperature": 0.3,
+    "maxTokens": 260,
+    "input": {
+      "id": "B-temperatura-moderada-UV-alto",
+      "zoneName": "Teatinos",
+      "latitude": 36.716,
+      "longitude": -4.472,
+      "temperatureC": 29.0,
+      "relativeHumidityPct": 40.0,
+      "windSpeedKmh": 10.0,
+      "radiationWm2": 850.0,
+      "uvIndex": 8.0,
+      "heatScore": 58.0,
+      "question": "¿Puedo hacer ejercicio al aire libre y qué debería tener en cuenta?"
+    },
+    "answer": "**Interpretación:** En Teatinos hay 29 °C, 40 % de humedad, viento de 10 km/h y radiación solar alta (850 W/m², UV 8). El heatScore de 58/100 indica una exposición térmica moderada-alta según este índice heurístico, no un índice médico oficial.\n\n**Recomendaciones:** Si haces ejercicio, elige las horas de menos sol (temprano o al atardecer), reduce la intensidad y la duración, hidrátate antes, durante y después, y busca sombra. Protege la piel y los ojos (UV 8 es alto). Interrumpe la actividad si aparecen mareo, náuseas, dolor de cabeza, piel muy caliente o sudoración excesiva o ausente.\n\n**Cautela:** El heatScore no es WBGT ni UTCI y no permite diagnosticar riesgos individuales; la respuesta depende de tu estado de salud, aclimatación y medicación. No puedo afirmar que la actividad sea segura. Consulta avisos oficiales y, si tienes dudas o condiciones de riesgo, habla con un profesional sanitario."
+  }
+]

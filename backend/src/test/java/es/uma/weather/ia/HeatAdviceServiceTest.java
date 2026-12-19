@@ -2,6 +2,7 @@ package es.uma.weather.ia;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.content;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.header;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.method;
@@ -31,7 +32,7 @@ class HeatAdviceServiceTest {
     void setUp() {
         builder = RestClient.builder();
         server = MockRestServiceServer.bindTo(builder).build();
-        service = new HeatAdviceService(builder, API_URL, API_KEY, "deepseek-flash");
+        service = new HeatAdviceService(builder, API_URL, API_KEY, "deepseek-chat");
     }
 
     @Test
@@ -53,14 +54,35 @@ class HeatAdviceServiceTest {
 
         assertEquals("Centro de Málaga", response.zoneName());
         assertEquals("Evita el sol y bebe agua.", response.advice());
-        assertEquals("deepseek-flash", response.model());
+        assertEquals("deepseek-chat", response.model());
+        server.verify();
+    }
+
+    @Test
+    void desactivaElRazonamientoParaQueLosTokensSeUsenEnLaRespuesta() {
+        server.expect(requestTo(API_URL + "/chat/completions"))
+                .andExpect(
+                        content()
+                                .json(
+                                        """
+                                        {"thinking":{"type":"disabled"}}
+                                        """))
+                .andRespond(
+                        withSuccess(
+                                """
+                                {"choices":[{"message":{"content":"Busca sombra."}}]}
+                                """,
+                                MediaType.APPLICATION_JSON));
+
+        service.advise(request());
+
         server.verify();
     }
 
     @Test
     void noConfiguradaLaClaveResponde503SinLlamarAlProveedor() {
         HeatAdviceService sinClave =
-                new HeatAdviceService(RestClient.builder(), API_URL, " ", "deepseek-flash");
+                new HeatAdviceService(RestClient.builder(), API_URL, " ", "deepseek-chat");
 
         ResponseStatusException exception =
                 assertThrows(ResponseStatusException.class, () -> sinClave.advise(request()));
@@ -78,6 +100,24 @@ class HeatAdviceServiceTest {
                 assertThrows(ResponseStatusException.class, () -> service.advise(request()));
 
         assertEquals(HttpStatus.BAD_GATEWAY, exception.getStatusCode());
+        server.verify();
+    }
+
+    @Test
+    void contenidoVacioPorLimiteDeTokensResponde502IndicandoElMotivo() {
+        server.expect(requestTo(API_URL + "/chat/completions"))
+                .andRespond(
+                        withSuccess(
+                                """
+                                {"choices":[{"message":{"content":""},"finish_reason":"length"}]}
+                                """,
+                                MediaType.APPLICATION_JSON));
+
+        ResponseStatusException exception =
+                assertThrows(ResponseStatusException.class, () -> service.advise(request()));
+
+        assertEquals(HttpStatus.BAD_GATEWAY, exception.getStatusCode());
+        assertTrue(exception.getReason().contains("finish_reason: length"), exception.getReason());
         server.verify();
     }
 

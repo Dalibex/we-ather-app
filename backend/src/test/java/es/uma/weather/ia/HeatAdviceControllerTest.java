@@ -34,7 +34,7 @@ class HeatAdviceControllerTest {
         when(service.advise(org.mockito.ArgumentMatchers.any()))
                 .thenReturn(
                         new HeatAdviceResponse(
-                                "Centro de Málaga", "Busca sombra y bebe agua.", "deepseek-flash"));
+                                "Centro de Málaga", "Busca sombra y bebe agua.", "deepseek-chat"));
 
         mvc.perform(
                         post("/api/ai/heat-advice")
@@ -43,7 +43,7 @@ class HeatAdviceControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.zoneName").value("Centro de Málaga"))
                 .andExpect(jsonPath("$.advice").value("Busca sombra y bebe agua."))
-                .andExpect(jsonPath("$.model").value("deepseek-flash"));
+                .andExpect(jsonPath("$.model").value("deepseek-chat"));
 
         verify(service).advise(org.mockito.ArgumentMatchers.any());
     }
