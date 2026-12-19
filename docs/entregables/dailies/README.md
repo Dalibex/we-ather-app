@@ -1,6 +1,6 @@
 # Grabaciones de los Scrum Meetings
 
-Las grabaciones de los dailys **no se suben al repositorio**. Llevan la voz de las personas del
+Las grabaciones de los dailies **no se suben al repositorio**. Llevan la voz de las personas del
 equipo, el repositorio es público y lo que entra en Git se queda para siempre en su historial.
 
 Se guardan en esta carpeta de Google Drive:

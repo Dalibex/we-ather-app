@@ -9,9 +9,9 @@ Todo el proyecto se escribe en español: documentación, issues, pull requests y
 
 | Documento | Qué contiene |
 | --- | --- |
-| [ConOps](docs/PDF%20Entregados/DocumentoConOps.pdf) | Propósito, actores, objetivos (`OBJ-…`), mitigaciones (`MIT-…`) y el alcance MoSCoW (sección 5) |
-| [Diagrama Tropos](docs/ESQUEMA_TROPOS.png) | Red de dependencias entre actores y objetivos |
-| [Práctica 3-6: Gestión](docs/PDF%20Entregados/Pr%C3%A1ctica%203-6%20Gesti%C3%B3n.pdf) | Priorización del backlog, planificación del Sprint 1, métricas y proceso Scrum |
+| [ConOps](docs/entregables/p01-tropos-conops/conops.md) | Propósito, actores, objetivos (`OBJ-…`), mitigaciones (`MIT-…`) y el alcance MoSCoW (sección 5) |
+| [Diagrama Tropos](docs/entregables/p01-tropos-conops/diagrama-tropos.png) | Red de dependencias entre actores y objetivos |
+| [Práctica 3-6: Gestión](docs/entregables/p03-06-gestion/gestion-practicas-3-6.md) | Priorización del backlog, planificación del Sprint 1, métricas y proceso Scrum |
 | [Desarrollo local](docs/development.md) | Requisitos, arranque, comprobaciones y hook `pre-commit` |
 
 Si algo de esta guía choca con el ConOps en el alcance, manda el ConOps y se avisa al Product Owner.
@@ -47,7 +47,7 @@ Cada persona dedica como máximo **12 horas netas** por sprint.
 el Planning. Se recorre el tablero de derecha a izquierda: de cada tarea en curso, qué falta, qué se
 hará antes de la siguiente reunión y si hay bloqueos. Los problemas técnicos no se discuten ahí: se
 anotan y los implicados los tratan justo después. Las grabaciones se guardan fuera del repositorio,
-como explica [docs/dailys](docs/dailys/README.md).
+como explica [docs/entregables/dailies](docs/entregables/dailies/README.md).
 
 ## Comunicación y acuerdos
 
